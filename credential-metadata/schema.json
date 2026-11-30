@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Microcredential issuer and awarding body input fields",
+  "description": "Flat input fields for the issuer and awarding body of a microcredential (rows marked x in the ELM to OBv3 tab).",
+  "type": "object",
+  "properties": {
+    "legalId": {
+      "title": "Legal identifier",
+      "description": "The issuer's legal identifier (e.g. eIDAS identifier / VAT or company number).",
+      "type": "string"
+    },
+    "legalIdCountry": {
+      "title": "Legal identifier country",
+      "description": "Country that issued the issuer's legal identifier. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "issuerName": {
+      "title": "Issuer name",
+      "description": "The legal name of the issuer. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "locationDescription": {
+      "title": "Location description",
+      "description": "Description of the issuer's location. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "address": {
+      "title": "Location address",
+      "description": "The issuer's full postal address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "country": {
+      "title": "Location country name",
+      "description": "Country of the issuer's address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "The issuer's logo, as raw content (e.g. base64-encoded image data).",
+      "type": "string"
+    },
+    "homepage": {
+      "title": "Homepage",
+      "description": "URL of the issuer's homepage.",
+      "type": "string",
+      "format": "uri"
+    },
+    "registrationCountry": {
+      "title": "Registration country name",
+      "description": "Country where the issuer is registered. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "registrationId": {
+      "title": "Registration legal identifier",
+      "description": "The issuer's registration number or code.",
+      "type": "string"
+    },
+    "awardingBodyName": {
+      "title": "Awarding body name",
+      "description": "The legal name of the awarding body. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyLocationDescription": {
+      "title": "Awarding body location description",
+      "description": "Description of the awarding body's location. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyAddress": {
+      "title": "Awarding body address",
+      "description": "The awarding body's full postal address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyCountry": {
+      "title": "Awarding body country name",
+      "description": "Country of the awarding body's address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyLogo": {
+      "title": "Awarding body logo",
+      "description": "The awarding body's logo, as raw content (e.g. base64-encoded image data).",
+      "type": "string"
+    },
+    "awardingBodyHomepage": {
+      "title": "Awarding body homepage",
+      "description": "URL of the awarding body's homepage.",
+      "type": "string",
+      "format": "uri"
+    },
+    "awardingBodyRegistrationCountry": {
+      "title": "Awarding body registration country name",
+      "description": "Country where the awarding body is registered. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyRegistrationId": {
+      "title": "Awarding body registration legal identifier",
+      "description": "The awarding body's registration number or code.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "issuerName",
+    "country",
+    "awardingBodyName",
+    "awardingBodyCountry"
+  ]
+}

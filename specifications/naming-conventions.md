@@ -31,8 +31,10 @@ All naming conventions MUST be followed. Violations may result in PR rejection.
 
 Example files are located in the `examples/` directory and MUST follow this naming pattern:
 
-- `<profile>-<credential-type>-example.json`
-- `<profile>-<credential-type>-signed.jsonld`
+- `<profile>-<credential-type-initials>-example.json`
+- `<profile>-<credential-type-initials>-signed.jsonld`
+
+`<credential-type-initials>` is an acronym derived from the credential type name (e.g., `certificate-of-attendance` → `coa`).
   
 ### Translation files
 

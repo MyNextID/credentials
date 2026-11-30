@@ -14,6 +14,8 @@ Before adding a new credential type, make sure that:
 
 For details about the repository structure and the files required for a credential type, see  [Credential Type Folder Structure](credential-type-structure.md).
 
+For details about the metadata fields shared across credential types, see [Credential Metadata](credential-metadata.md).
+
 For more information about profile(s) and format(s), see [Profiles](profiles.md).
 
 For the contribution and Pull Request process, see [Contribution Guidelines](CONTRIBUTING.md).
@@ -47,7 +49,10 @@ At a minimum, consider:
 * **Format(s)** — the credential format(s) supported by each profile.
 * **Schema** — the structure and validation rules for the credential.
 * **Mapping** — how input fields are mapped to the corresponding credential fields.
+* **Metadata mapping** — how the shared metadata fields are mapped to the corresponding credential fields.
 * **Examples** — representative examples of the credential.
+
+> Information that is common to all credential types (for example details about the issuer) is **not** defined as input fields. It comes from the shared [credential metadata](credential-metadata.md), which you only need to map to your credential (see step 3).
 
 The exact files, folders, and definitions required for these elements are described in [Credential Type Folder Structure](credential-type-structure.md).
 
@@ -95,9 +100,11 @@ The input field definition includes:
 
 All input fields must have corresponding translations and user-consent mappings.
 
+Input fields cover only the data specific to the credential type. Fields defined in the shared [credential metadata](credential-metadata.md) must not be duplicated here.
+
 ### Credential translations
 
-Add the translations for the credential metadata in:
+Add the translations for the credential display text in:
 
 ```text
 <version>/translations/en.json
@@ -125,11 +132,12 @@ A format contains, at minimum:
 <profile>/<format>/
   ├── examples/
   ├── input-fields-to-credential-map.json
+  ├── metadata-fields-to-credential-map.json
   ├── schema.json
   └── README.md
 ```
 
-The mapping defines how the input fields are transformed into the credential, while the schema defines the structure and validation rules of the resulting credential.
+The input-field mapping defines how the input fields are transformed into the credential. The metadata mapping defines where the shared metadata fields are placed in the credential (see [Credential Metadata](credential-metadata.md#mapping-metadata-to-a-credential)). The schema defines the structure and validation rules of the resulting credential.
 
 Add representative examples that conform to the schema.
 
@@ -163,6 +171,7 @@ At a minimum, check that:
 * All input fields have valid user-consent mappings.
 * Repository documentation has been updated.
 * All links are correct.
+* All metadata fields are listed in each `metadata-fields-to-credential-map.json`.
 
 You can run the local validation script from the repository root before opening a pull request:
 `node .github/scripts/validate-credential-definitions.js`

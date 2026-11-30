@@ -4,6 +4,8 @@ This document defines the internal folder structure of a credential type within 
 
 It is intended to be used alongside the root `README.md`, which provides an overview of the repository, its purpose, usage, and contributing guidelines. While the root documentation explains how the repository is used, this document focuses specifically on how individual credential types must be structured.
 
+Fields that are common to all credential types are not defined per credential type. They are defined once in the shared [`credential-metadata/`](../credential-metadata) folder, and each credential type maps them to its formats. See [Credential Metadata](credential-metadata.md) for details.
+
 Each credential type must be placed in its own folder inside the `credential-definitions/` directory and follow the structure shown below. This ensures that all credentials can be validated, generated, and translated consistently across the system.
 
 ```text
@@ -26,6 +28,7 @@ Each credential type must be placed in its own folder inside the `credential-def
     │     │     │     ├── <profile>-<credential-type-initials>-example.json
     │     │     │     └── <profile>-<credential-type-initials>-signed.jsonld
     │     │     ├── input-fields-to-credential-map.json
+    │     │     ├── metadata-fields-to-credential-map.json
     │     │     ├── schema.json
     │     │     ├── <namespace>-schema.json (optional)
     │     │     └── README.md
@@ -51,6 +54,8 @@ Each version must include a `README.md` file that outlines the folder structure 
 
 The `input-fields` folder defines the user-facing input fields used to collect the data required to generate the credential. These fields act as a format-agnostic abstraction layer, allowing credential data to be provided as simple key-value pairs. This approach ensures that the same input data can be reused to construct credentials in different profiles and/or formats while maintaining consistency and flexibility.
 
+Input fields cover only the data specific to the credential type. Fields defined in the shared [credential metadata](credential-metadata.md) must not be redefined here.
+
 * `schema.json` defines the JSON Schema for the input fields, specifying their structure, rules, and validation constraints.
 
 * `example.json` provides example input data to demonstrate how the fields can be populated, helping contributors understand how to supply the data before mapping it into the credential format.
@@ -67,7 +72,7 @@ The file `en.json` provides the **English translations** for input field labels 
 
 ### translations/
 
-The `translations` folder contains translations for the **credential metadata**. These are used when displaying the credential in user interfaces or credential viewers.
+The `translations` folder contains translations for the **credential display text**. These are used when displaying the credential in user interfaces or credential viewers.
 
 * The `en.json` file contains the **English translations**. Additional languages can be added using ISO language codes to ensure consistent presentation across languages.
 
@@ -96,6 +101,7 @@ For more detailed information on each profile and the supported formats, refer t
 
 * The `examples` folder contains example credentials used for reference and testing, including both unsigned and signed representations where applicable.
 * `input-fields-to-credential-map.json` defines the mapping between input field keys and the corresponding fields in the credential schema for this format. This mapping allows the credential generation system to transform user-provided input data into the correct credential structure.
+* `metadata-fields-to-credential-map.json` defines the mapping between the shared [credential metadata](credential-metadata.md) fields and the corresponding fields in the credential schema for this format. Every metadata field must be listed. It is applied together with `input-fields-to-credential-map.json` to produce the complete credential.
 * `schema.json` defines the JSON Schema for credentials in this format. It specifies the structure, required fields, and validation rules that all credentials of this format must follow.
 * `<namespace>-schema.json` is an optional file used only in formats where additional namespace-specific constraints or extensions are required. When present, it is applied in addition to `schema.json` and further restricts or extends the credential schema for that format. The `<namespace>` is replaced by the actual namespace identifier (e.g., `eu.europa.ec.av.1`, resulting in `eu.europa.ec.av.1-schema.json`).
 * The `README.md` file outlines the folder structure and provides a link to relevant documentation for the format and its usage within the profile.

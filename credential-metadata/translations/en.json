@@ -1,0 +1,20 @@
+{
+  "legalId": "Legal ID",
+  "legalIdCountry": "Legal ID country",
+  "issuerName": "Issuer name",
+  "locationDescription": "Location description",
+  "address": "Address",
+  "country": "Country",
+  "logo": "Logo",
+  "homepage": "Homepage",
+  "registrationCountry": "Registration country",
+  "registrationId": "Registration ID",
+  "awardingBodyName": "Awarding body name",
+  "awardingBodyLocationDescription": "Awarding body location description",
+  "awardingBodyAddress": "Awarding body address",
+  "awardingBodyCountry": "Awarding body country",
+  "awardingBodyLogo": "Awarding body logo",
+  "awardingBodyHomepage": "Awarding body homepage",
+  "awardingBodyRegistrationCountry": "Awarding body registration country",
+  "awardingBodyRegistrationId": "Awarding body registration ID"
+}

@@ -1,0 +1,42 @@
+{
+  "legalId": "SI12345678",
+  "legalIdCountry": {
+    "en": "Slovenia"
+  },
+  "issuerName": {
+    "en": "University of Ljubljana"
+  },
+  "locationDescription": {
+    "en": "Main university building"
+  },
+  "address": {
+    "en": "Kongresni trg 12, 1000 Ljubljana, Slovenia"
+  },
+  "country": {
+    "en": "Slovenia"
+  },
+  "logo": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+  "homepage": "https://www.example.si/",
+  "registrationCountry": {
+    "en": "Slovenia"
+  },
+  "registrationId": "5016510000",
+  "awardingBodyName": {
+    "en": "Faculty of Computer and Information Science"
+  },
+  "awardingBodyLocationDescription": {
+    "en": "Faculty building"
+  },
+  "awardingBodyAddress": {
+    "en": "Večna pot 113, 1000 Ljubljana, Slovenia"
+  },
+  "awardingBodyCountry": {
+    "en": "Slovenia"
+  },
+  "awardingBodyLogo": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+  "awardingBodyHomepage": "https://fri.example.si/",
+  "awardingBodyRegistrationCountry": {
+    "en": "Slovenia"
+  },
+  "awardingBodyRegistrationId": "1627058000"
+}
