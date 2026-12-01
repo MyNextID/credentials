@@ -8,7 +8,3 @@ Metadata fields are structured as key-value pairs and are shared across credenti
 - [translations](translations) – Translated metadata field labels organised by language
 - [example.json](example.json) – Example metadata for reference and testing
 - [schema.json](schema.json) – JSON Schema defining the structure and constraints of metadata fields
-
-## References
-
-For the list of metadata fields and the mapping rules, see the [credential metadata specification](../specifications/credential-metadata.md).

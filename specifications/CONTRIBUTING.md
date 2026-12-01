@@ -106,7 +106,7 @@ If a new profile is introduced:
 Metadata fields are defined once in `credential-metadata/` and shared across all credential types. Follow the rules in [Credential Metadata](./credential-metadata.md), in particular:
 
 - Do not redefine metadata fields in a credential type's `input-fields/`.
-- Every format must include a complete `metadata-fields-to-credential-map.json`.
+- Every format must include a `metadata-fields-to-credential-map.json`. It lists only the metadata fields the format uses. Fields that are not needed are left out.
   
 ### Translations
 
@@ -147,7 +147,7 @@ Before submitting your PR, confirm:
 - [ ] Examples conform to schema
 - [ ] Translations are complete and consistent
 - [ ] User consent mappings are complete
-- [ ] Metadata mappings are complete for every format
+- [ ] Every format has a `metadata-fields-to-credential-map.json`, and each key in it is a field defined in `credential-metadata/schema.json`
 
 ### Documentation
 

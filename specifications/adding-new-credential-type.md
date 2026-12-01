@@ -49,7 +49,7 @@ At a minimum, consider:
 * **Format(s)** — the credential format(s) supported by each profile.
 * **Schema** — the structure and validation rules for the credential.
 * **Mapping** — how input fields are mapped to the corresponding credential fields.
-* **Metadata mapping** — how the shared metadata fields are mapped to the corresponding credential fields.
+* **Metadata mapping** — how the shared metadata fields are mapped to the corresponding credential fields. Fields the credential does not need are simply left out.
 * **Examples** — representative examples of the credential.
 
 > Information that is common to all credential types (for example details about the issuer) is **not** defined as input fields. It comes from the shared [credential metadata](credential-metadata.md), which you only need to map to your credential (see step 3).
@@ -171,7 +171,7 @@ At a minimum, check that:
 * All input fields have valid user-consent mappings.
 * Repository documentation has been updated.
 * All links are correct.
-* All metadata fields are listed in each `metadata-fields-to-credential-map.json`.
+* Each `metadata-fields-to-credential-map.json` lists the metadata fields the format uses, and only fields defined in `credential-metadata/schema.json`.
 
 You can run the local validation script from the repository root before opening a pull request:
 `node .github/scripts/validate-credential-definitions.js`

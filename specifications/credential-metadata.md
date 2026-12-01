@@ -63,16 +63,17 @@ Each format of each credential type includes a `metadata-fields-to-credential-ma
 The file is a JSON object where:
 
 * each **key** is a metadata field defined in `credential-metadata/schema.json`;
-* each **value** is the JSON path of the corresponding attribute in the credential
+* each **value** is the path of the corresponding attribute in the credential
+  
+>The mapping does not need to include every field defined in the metadata schema. Include only the fields that the format uses. If a field is not needed, or the format has no attribute for it, leave it out of the file. Do not add it with an empty value, null or a placeholder. A field that is not in the mapping is not written to the credential.
   
 Example (EDC, W3C VC):
 
 ```json
 {
-  "legalId": "/issuer/eIDASIdentifier/notation",
   "issuerName": "/issuer/legalName",
   "country": "/issuer/location/address/countryCode/prefLabel",
-  "awardingBodyName": "/credentialSubject/hasClaim/awardedBy/awardingBody/legalName"
+  "locationDescription": "/issuer/location/description"
 }
 ```
 
@@ -81,6 +82,7 @@ Example (Open Badge, W3C VC), with a field that has no equivalent:
 ```json
 {
   "issuerName": "/issuer/name",
+  "country": "/issuer/address/addressCountry",
 }
 ```
 
@@ -91,3 +93,5 @@ When a credential is generated, the metadata mapping is applied together with `i
 * Fields defined in credential metadata MUST NOT be redefined in a credential type's `input-fields/`.
 * Every format MUST include a `metadata-fields-to-credential-map.json`.
 * Mapping keys MUST NOT contain fields that are not defined in `credential-metadata/schema.json`.
+* A mapping MAY include only a subset of the metadata fields. Fields that are not used by the format MUST be omitted rather than mapped to an empty value or placeholder.
+  
