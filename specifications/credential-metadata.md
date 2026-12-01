@@ -8,7 +8,7 @@ It is intended to be used alongside the [Credential Type Folder Structure](crede
 
 Some information does not depend on the credential type, for example details about the parties involved in issuing a credential (such as the issuer and the awarding body). Instead of repeating these fields in every credential type, they are defined once in the [`credential-metadata/`](../credential-metadata) folder and shared across all credential types.
 
-The set of metadata fields is not fixed. New fields can be added over time, following the steps in [Changing Metadata Fields](#changing-metadata-fields).
+The set of metadata fields is not fixed. New fields can be added over time.
 
 Each credential type only defines **where** these fields are placed in its credentials, using a metadata mapping file in each format.
 

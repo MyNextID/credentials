@@ -107,7 +107,6 @@ Metadata fields are defined once in `credential-metadata/` and shared across all
 
 - Do not redefine metadata fields in a credential type's `input-fields/`.
 - Every format must include a complete `metadata-fields-to-credential-map.json`.
-- When changing the metadata fields, follow the steps in [Changing Metadata Fields](./credential-metadata.md#changing-metadata-fields).
   
 ### Translations
 
