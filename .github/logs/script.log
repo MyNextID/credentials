@@ -33,6 +33,8 @@ microcredential
 - credential-definitions/microcredential/v1/open-badge/w3c-vc/input-fields-to-credential-map.json: key assessmentAwardingBody found in credential-definitions/microcredential/v1/input-fields/example.json is missing in input-fields-to-credential-map.json
 
 mobile-driving-licence
+- credential-definitions/mobile-driving-licence/v1/iso-18013-5/mdoc/input-fields-to-credential-map.json: key biometricTemplate{{XX}} found in input-fields-to-credential-map.json is missing in credential-definitions/mobile-driving-licence/v1/input-fields/example.json
+- credential-definitions/mobile-driving-licence/v1/iso-18013-5/mdoc/input-fields-to-credential-map.json: pattern key biometricTemplateXX found in credential-definitions/mobile-driving-licence/v1/input-fields/example.json is missing in input-fields-to-credential-map.json
 
 personal-id
 
