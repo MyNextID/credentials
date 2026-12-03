@@ -1,152 +1,361 @@
 {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Simplified European Digital Credential",
-    "description": "A simplified schema for European Digital Credential that is compatible with the full ELM 3.2 schema",
-    "type": "object",
-    "properties": {
-        
-        "fullName": {
-            "title":"Full name",
-            "description": "The full name of the recipient of this credential",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-                "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
-                }
-            },
-            "additionalProperties": false
-              
-        },
-        "achievementDescription":{
-            "title": "Achievement description",
-            "description": "A detailed description of the achievement, including its significance or requirements",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-                "^[a-z]{2}$": {
-                    "type": "string",
-                    "description": "A string value for a specific language code."
-                }
-            },
-            "additionalProperties": false
-        },
-        "gradeAchieved":{
-            "title": "Grade achieved",
-            "description": "",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-                "^[a-z]{2}$": {
-                    "type": "string",
-                    "description": "A string value for a specific language code."
-                }
-            },
-            "additionalProperties": false
-        },
-        "verificationMethod": {
-            "title": "Method",
-            "description": "",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-                "^[a-z]{2}$": {
-                    "type": "string",
-                    "description": "A string value for a specific language code."
-                }
-            },
-            "additionalProperties": false
-        },
-        "type": {
-            "title": "Type",
-            "description": "",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-              "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
-              }
-            },
-            "additionalProperties": false
-        },
-        "mode":{
-            "title":"Mode",
-            "description": "",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-              "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
-              }
-            },
-            "additionalProperties": false
-        },
-        "title":{
-            "title":"Title",
-            "description": "",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-            "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
-            }
-            },
-            "additionalProperties": false
-        },
-        "ectsPoints":{
-            "title":"ECTS points",
-            "description": "ECTS points.",
-            "type": "string"
-            
-        },
-        "achievementTitle":{
-            "title": "Achievement title",
-            "description": "The title of the achievement awarded to the recipient",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-              "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
-              }
-            },
-            "additionalProperties": false
-        },
-        "hoursOfLearning":{
-            "title":"Hours of learning",
-            "description": "Hours of learning.",
-            "type": "string",
-            "format": "duration"
-        },
-        "nationalId":{
-            "title":"National ID",
-            "description": "Notation or code for the legal identifier.",
-            "type": "string"
-        },
-        "awardingStatement":{
-            "title":"Awarding Statement",
-            "description": "The statement displayed on the credential indicating that it has been awarded to the recipient",
-            "type": "object",
-            "x-format": "languageMap",
-            "patternProperties": {
-                "^[a-z]{2}$": {
-                    "type": "string",
-                    "description": "A string value for a specific language code."
-                }
-            },
-            "additionalProperties": false
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Microcredential input field schema",
+  "description": "Flat input fields to map to any MicroCredential format",
+  "type": "object",
+  "properties": {
+    "displayTitle": {
+      "title": "title",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
         }
+      },
+      "additionalProperties": false
     },
-    "required": [
-      "fullName",
-      "gradeAchieved",
-      "title",
-      "ectsPoints",
-      "achievementTitle",
-      "awardingStatement"
-    ]
+    "displayDescription": {
+      "title": "description",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "displayImage": {
+      "title": "image",
+      "description": "The image as an http(s) URL or as a base64-encoded data URI (data:image/<type>;base64,...)",
+      "type": "string",
+      "anyOf": [
+        {
+          "title": "URL",
+          "pattern": "^https?://\\S+$"
+        },
+        {
+          "title": "Base64 data URI",
+          "pattern": "^data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/]+={0,2}$"
+        }
+      ]
+    },
+    "fullName": {
+      "title": "Full name",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "emailAddress": {
+      "title": "Contact point",
+      "type": "string",
+      "format": "uri"
+    },
+    "nationalID": {
+      "title": "National ID from recipient",
+      "description": "Notation or code for the legal identifier.",
+      "type": "string"
+    },
+    "nationalIdCountry": {
+      "title": "National Identifier",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "achievementTitle": {
+      "title": "Title",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "achievementDescription": {
+      "title": "Description",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "qualificationTitle": {
+      "title": "Specified by title (qualifications)",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "hoursOfLearning": {
+      "title": "Specified by volume of learning",
+      "type": "string",
+      "format": "duration"
+    },
+    "eqfLevel": {
+      "title": "Specified by EQF level",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "nqfLevel": {
+      "title": "Specified by NQF level",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "qualificationMode": {
+      "title": "Specified by mode",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "language": {
+      "title": "Specified by language",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ectsPoints": {
+      "title": "Specified by credit point",
+      "type": "string"
+    },
+    "creditPointFramework": {
+      "title": "Specified by credit point framework",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "learningOutcomes": {
+      "title": "Learning outcomes",
+      "description": "List of learning outcomes, each with its related ESCO skills.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Learning outcome title",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+              "^[a-z]{2}$": {
+                "type": "string",
+                "description": "A string value for a specific language code."
+              }
+            },
+            "additionalProperties": false
+          },
+          "escoSkills": {
+            "title": "Learning outcome related ESCO skills",
+            "type": "array",
+            "items": {
+              "title": "Learning outcome related ESCO skill",
+              "description": "A mapping of language codes to string values.",
+              "x-format": "languageMap",
+              "type": "object",
+              "patternProperties": {
+                "^[a-z]{2}$": {
+                  "type": "string",
+                  "description": "A string value for a specific language code."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assessmentTitle": {
+      "title": "Learning assessment title",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessmentDate": {
+      "title": "Learning assessment date issued",
+      "type": "string",
+      "format": "date-time"
+    },
+    "gradeAchieved": {
+      "title": "Learning assessment grade",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "verificationMethod": {
+      "title": "Learning assessment verification ID",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessmentSpecificationTitle": {
+      "title": "Learning assessment specification title",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "mode": {
+      "title": "Learning assessment specification mode",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "type": {
+      "title": "Learning assessment specification document type",
+      "description": "A mapping of language codes to string values.",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "displayLanguage": {
+        "title": "Display language",
+        "description": "A mapping of language codes to string values.",
+        "x-format": "languageMap",
+        "type": "object",
+        "patternProperties": {
+            "^[a-z]{2}$": {
+            "type": "string",
+            "description": "A string value for a specific language code."
+            }
+        },
+        "additionalProperties": false
+    },
+    "assessmentAwardingBody": {
+        "title": "Assessment awarding body",
+        "description": "A mapping of language codes to string values.",
+        "x-format": "languageMap",
+        "type": "object",
+        "patternProperties": {
+            "^[a-z]{2}$": {
+            "type": "string",
+            "description": "A string value for a specific language code."
+            }
+        },
+        "additionalProperties": false
+    }
+  },
+  "required": [
+    "displayTitle",
+    "displayDescription",
+    "displayImage",
+    "fullName",
+    "achievementTitle",
+    "qualificationTitle",
+    "assessmentTitle",
+    "gradeAchieved"
+  ]
 }

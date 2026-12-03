@@ -1,32 +1,81 @@
 {
-    "fullName": {
-        "en": "John Doe"
-    },
-    "achievementDescription":{
-        "en": "For the completion of the short course on Developmental Psychology I., at the Department of Psychology, Faculty of Social Sciences, Lalaland University, on the 5th May 2025."
-    },
-    "gradeAchieved":{
-        "en": "Pass"
-    },
-    "verificationMethod":{
-        "en": "Supervised with ID Verification"
-    },
-    "type":{
-        "en": "Graded exercises"
-    },
-    "mode":{
-        "en": "Online"
-    },
-    "title":{
-        "en": "Written Exam"
-    },
-    "ectsPoints":"5",
-    "achievementTitle":{
-        "en": "Title of the Qualification"
-    },
-    "hoursOfLearning":"PT60H",
-    "nationalId":"12345",
-    "awardingStatement":{
-        "en": "is awarded to"
+  "displayTitle": {
+    "en": "Data Analysis with Python"
+  },
+  "displayDescription": {
+    "en": "Microcredential awarded for completing the Data Analysis with Python course."
+  },
+  "displayImage": "https://example.com/images/data-analysis-badge.png",
+  "fullName": {
+    "en": "Jane Doe"
+  },
+  "emailAddress": "mailto:jane.doe@example.com",
+  "nationalID": "1234567890123",
+  "nationalIdCountry": {
+    "en": "Slovenia"
+  },
+  "achievementTitle": {
+    "en": "Data Analysis with Python"
+  },
+  "achievementDescription": {
+    "en": "The learner can clean, analyse and visualise datasets using Python and pandas."
+  },
+  "qualificationTitle": {
+    "en": "Data Analysis with Python"
+  },
+  "hoursOfLearning": "PT40H",
+  "eqfLevel": {
+    "en": "Level 5"
+  },
+  "nqfLevel": {
+    "en": "Level 6/1"
+  },
+  "qualificationMode": {
+    "en": "Online"
+  },
+  "language": {
+    "en": "English"
+  },
+  "ectsPoints": "2",
+  "creditPointFramework": {
+    "en": "European Credit Transfer and Accumulation System (ECTS)"
+  },
+  "learningOutcomes": [
+    {
+      "title": {
+        "en": "Apply Python libraries to analyse and visualise data"
+      },
+      "escoSkills": [
+        {
+          "en": "use Python"
+        }
+      ]
     }
+  ],
+  "assessmentTitle": {
+    "en": "Final project assessment"
+  },
+  "assessmentDate": "2026-11-15T10:00:00Z",
+  "gradeAchieved": {
+    "en": "Pass"
+  },
+  "verificationMethod": {
+    "en": "VER-2026-000123"
+  },
+  "assessmentSpecificationTitle": {
+    "en": "Final project: exploratory data analysis"
+  },
+  "mode": {
+    "en": "Online"
+  },
+  "type": {
+    "en": "Project report"
+  },
+  "displayLanguage": {
+    "en": "English"
+  },
+  "assessmentAwardingBody": {
+    "en": "Example University of Applied Sciences"
+  }
+
 }
