@@ -16,5 +16,9 @@
   "awardingBodyLogo": "Awarding body logo",
   "awardingBodyHomepage": "Awarding body homepage",
   "awardingBodyRegistrationCountry": "Awarding body registration country",
-  "awardingBodyRegistrationId": "Awarding body registration ID"
+  "awardingBodyRegistrationId": "Awarding body registration ID",
+  "issued": "Issued",
+  "validFrom": "Valid from",
+  "issuanceDate": "Issuance date",
+  "credentialProfile": "Credential profile"
 }

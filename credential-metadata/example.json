@@ -38,5 +38,12 @@
   "awardingBodyRegistrationCountry": {
     "en": "Slovenia"
   },
-  "awardingBodyRegistrationId": "1627058000"
+  "awardingBodyRegistrationId": "1627058000",
+  "issued": "2026-11-20T09:00:00Z",
+  "validFrom": "2026-11-20T09:00:00Z",
+  "issuanceDate": "2026-11-20T09:00:00Z",
+  "credentialProfile": {
+    "en": "Generic"
+  }
+
 }

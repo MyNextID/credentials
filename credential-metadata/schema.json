@@ -183,6 +183,37 @@
       "title": "Awarding body registration legal identifier",
       "description": "The awarding body's registration number or code.",
       "type": "string"
+    },
+    "issued": {
+      "title": "Issued",
+      "description": "Date and time the credential was issued. Usually set by the system.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "validFrom": {
+      "title": "Valid from",
+      "description": "Date and time from which the credential is valid.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuanceDate": {
+      "title": "Issuance date",
+      "description": "Date and time of issuance of the credential.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "credentialProfile": {
+      "title": "Credential profile",
+      "description": "The validation profile the credential conforms to (usually a constant). Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
     }
   },
   "required": [
