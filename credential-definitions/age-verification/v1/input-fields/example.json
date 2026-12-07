@@ -1,5 +1,4 @@
 {
     "ageOver18": true,
-    "ageOver21": true,
-    "ageOver{{NN}}": false
+    "ageOver21": true
 }
