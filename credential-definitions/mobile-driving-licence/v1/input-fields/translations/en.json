@@ -14,7 +14,7 @@
     "residentAddress": "Resident address",
     "portraitCaptureDate": "Portrait capture date",
     "ageInYears": "Age in years",
-    "ageBirthYear": "Age of birth year",
+    "ageBirthYear": "Age birth year",
     "ageOver{{NN}}": "Age over {{NN}}",
     "nationality": "Nationality",
     "residentCity": "Resident city",

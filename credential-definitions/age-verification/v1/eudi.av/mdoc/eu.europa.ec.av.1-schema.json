@@ -1,21 +1,20 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Age verification",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-   "age_over_18"
-  ],
-  "patternProperties": {
-    "^age_over_\\d+$": {
-      "type": "boolean",
-      "description": "Dynamic age-over flags, e.g., age_over_18, age_over_21."
-    }
-  },
-  "properties": {
-    "age_over_18": {
-      "type": "boolean",
-      "description": "Indicates whether the user is above 18."
-    }
-  }
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Age verification - namespace eu.europa.ec.av.1",
+    "description": "Data elements of the Proof of Age attestation (AV Profile, Annex A.4.2). No other attributes are permitted.",
+    "type": "object",
+    "properties": {
+        "age_over_18": {
+        "type": "boolean",
+        "description": "This attribute is present in all Proof of Age attestations and indicates whether the user is above 18."
+        }
+    },
+    "patternProperties": {
+        "^age_over_(0[1-9]|[1-9][0-9])$": {
+        "type": "boolean",
+        "description": "Whether the attestation user is currently over NN years of age. Multiple entries MAY be provided."
+        }
+    },
+    "required": ["age_over_18"],
+    "additionalProperties": false
 }

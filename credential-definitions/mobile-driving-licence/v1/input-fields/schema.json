@@ -2,13 +2,14 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "Mobile Driving Licence (mDL) - v1",
     "type": "object",
+    "additionalProperties": false,
     "patternProperties": {
         "^ageOver\\d+$": {
             "type": "boolean",
             "title": "Age over NN",
             "description": "Dynamic age-over flags, e.g., ageOver18, ageOver21."
         },
-        "^biometricTemplate[A-Za-z0-9]{5}$": {
+        "^biometricTemplate[A-Za-z0-9]{2}$": {
             "title": "Biometric template",
             "description": "A digital representation of the recipient's biometric data used for identification purposes.",
             "type": "string",
@@ -86,13 +87,15 @@
                                     "description": "Value associated with the code, as defined in ISO/IEC 18013-2 Annex A (optional).",
                                     "type": "string"
                                 }
-                            }
+                            },
+                            "required": ["code"],
+                            "additionalProperties": false
                         }
                     }
                 },
-                "required": ["vehicleCategoryCode"]
+                "required": ["vehicleCategoryCode"],
+                "additionalProperties": false
             }
-
         },
         "unDistinguishingSign": {
             "title": "Undistinguishing sign",
@@ -172,7 +175,7 @@
             "type": "integer"
         },
         "ageBirthYear": {
-            "title": "Age in years",
+            "title": "Age birth year",
             "description": "The year of birth of the recipient.",
             "type": "integer"
         },
@@ -222,7 +225,8 @@
             "type": "string",
             "contentEncoding": "base64"
         }
-    }, "required": [
+    },
+    "required": [
         "familyName",
         "givenName",
         "birthDate",
