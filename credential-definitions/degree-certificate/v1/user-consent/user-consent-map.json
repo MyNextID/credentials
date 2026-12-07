@@ -1,8 +1,15 @@
 {
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
     "fullName": "identity-profile",
+    "emailAddress": "identity-profile",
+    "achievementTitle": "education-qualifications",
+    "achievementDescription": "education-qualifications",
     "dateOfBirth": "identity-profile",
     "placeOfBirth": "identity-profile",
     "fullAddress": "identity-profile",
-    "programmeTitle":"education-qualifications",
-    "studentNumber": "identity-profile"
+    "programmeTitle": "education-qualifications",
+    "studentNumber": "identity-profile",
+    "displayLanguage": "credential-info"
 }

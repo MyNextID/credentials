@@ -1,13 +1,33 @@
 {
-    "fullName": {
-        "en":"John Doe"     
+    "displayTitle": {
+        "en": "Degree Certificate"
     },
-    "dateOfBirth":"1990-01-01T00:00:00Z",
-    "placeOfBirth":{
+    "displayDescription": {
+        "en": "is awarded to"
+    },
+    "displayImage": "https://example.com/images/degree-certificate.png",
+    "fullName": {
+        "en": "John Doe"
+    },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Title of Activity"
+    },
+    "achievementDescription": {
+        "en": "Here you should describe the activity of the event for which the recipient is receiving the Degree Certificate."
+    },
+    "dateOfBirth": "1990-01-01T00:00:00Z",
+    "placeOfBirth": {
         "en": "Slovenia"
-    }, "fullAddress":{
+    },
+    "fullAddress": {
         "en": "A Great Address 2, 2025 Spicetown"
-    },"programmeTitle": {
+    },
+    "programmeTitle": {
         "en": "Master of science eth in electrical engineering and information technology"
-    }, "studentNumber": "12-345-678"
+    },
+    "studentNumber": "12-345-678",
+    "displayLanguage": {
+        "en": "English"
+    }
 }

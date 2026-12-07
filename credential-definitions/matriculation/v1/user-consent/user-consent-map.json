@@ -1,6 +1,11 @@
 {
-    "credentialTitle": "education-qualifications",
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
     "fullName": "identity-profile",
+    "emailAddress": "identity-profile",
+    "achievementTitle": "education-qualifications",
+    "achievementDescription": "education-qualifications",
     "dateOfBirth": "identity-profile",
     "personTitle": "identity-profile",
     "studentNumber": "identity-profile",
@@ -10,5 +15,6 @@
     "matriculationStart": "education-qualifications",
     "matriculationEnd": "education-qualifications",
     "programmeTitle": "education-qualifications",
-    "programmeStatus":"education-qualifications"
+    "programmeStatus": "education-qualifications",
+    "displayLanguage": "credential-info"
 }

@@ -8,5 +8,12 @@
     "locationFrom": "Ljubljana Jože Pučnik Airport (LJU)",
     "locationTo": "Amsterdam Airport Schiphol (AMS)",
     "gateNumber" : "A12",
-    "seatNumber":  "14C"
+    "seatNumber":  "14C",
+    "displayTitle": { "en": "Boarding Pass" },
+    "displayDescription": { "en": "Boarding pass for flight KL1986" },
+    "displayImage": "iVBORw0KGgo...",
+    "emailAddress": "john.doe@example.com",
+    "achievementTitle": { "en": "Boarding Pass" },
+    "achievementDescription": { "en": "Boarding pass for flight KL1986 from LJU to AMS" },
+    "displayLanguage": "en"
 }

@@ -6,5 +6,12 @@
     "locationFrom": "credential-info",
     "locationTo": "credential-info",
     "gateNumber" : "credential-info",
-    "seatNumber":  "credential-info"
+    "seatNumber":  "credential-info",
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
+    "emailAddress": "identity-profile",
+    "achievementTitle": "credential-info",
+    "achievementDescription": "credential-info",
+    "displayLanguage": "credential-info"
 }

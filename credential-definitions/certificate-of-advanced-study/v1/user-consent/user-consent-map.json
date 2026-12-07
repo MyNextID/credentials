@@ -3,5 +3,12 @@
     "dateOfBirth": "identity-profile",
     "placeOfBirth": "identity-profile",
     "fullAddress": "identity-profile",
-    "ectsPoints": "education-qualifications"
+    "ectsPoints": "education-qualifications",
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
+    "emailAddress": "identity-profile",
+    "achievementTitle": "education-qualifications",
+    "achievementDescription": "education-qualifications",
+    "displayLanguage": "credential-info"
 }

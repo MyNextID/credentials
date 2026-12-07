@@ -1,14 +1,34 @@
 {
-    "fullName":{
+    "displayTitle": {
+        "en": "Confirmation of Enrolment"
+    },
+    "displayDescription": {
+        "en": "is awarded to"
+    },
+    "displayImage": "https://example.com/images/confirmation-of-enrolment.png",
+    "fullName": {
         "en": "John Doe"
-    },"dateOfBirth":"1990-01-01T00:00:00Z",
-    "placeOfBirth":{
+    },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Title of Activity"
+    },
+    "achievementDescription": {
+        "en": "Here you should describe the activity of the event for which the recipient is receiving the Confirmation of Enrolment."
+    },
+    "dateOfBirth": "1990-01-01T00:00:00Z",
+    "placeOfBirth": {
         "en": "Slovenia"
-    },"fullAddress":{
+    },
+    "fullAddress": {
         "en": "A Great Address 2, 2025 Spicetown"
-    },"studentNumber": "12-345-678",
+    },
+    "studentNumber": "12-345-678",
     "academicYear": "2026",
-    "programmeTitle":{
+    "programmeTitle": {
         "en": "Mechanical Engineering"
+    },
+    "displayLanguage": {
+        "en": "English"
     }
 }

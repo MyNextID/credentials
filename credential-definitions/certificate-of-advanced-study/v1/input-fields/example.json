@@ -7,5 +7,12 @@
         "en":"Slovenia"
     },"fullAddress":{
         "en": "Ljubljana"
-    },"ectsPoints": 10
+    },"ectsPoints": 10,
+    "displayTitle": { "en": "Certificate of Advanced Study" },
+    "displayDescription": { "en": "is awarded to" },
+    "displayImage": "iVBORw0KGgo...",
+    "emailAddress": "john.doe@example.com",
+    "achievementTitle": { "en": "Certificate of Advanced Study in Data Science" },
+    "achievementDescription": { "en": "Specialised postgraduate-level coursework in data science" },
+    "displayLanguage": "en"
 }

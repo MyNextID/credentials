@@ -25,7 +25,10 @@
             "items": {
                 "type": "string"
             },
-            "const": ["VerifiableCredential", "EuropeanDigitalCredential"],
+            "const": [
+                "VerifiableCredential",
+                "EuropeanDigitalCredential"
+            ],
             "minItems": 2,
             "maxItems": 2,
             "uniqueItems": true
@@ -124,21 +127,34 @@
                                     "$ref": "#/definitions/organisation"
                                 }
                             },
-                            "required": ["id", "type", "awardingBody"]
+                            "required": [
+                                "id",
+                                "type",
+                                "awardingBody"
+                            ]
                         },
                         "workload": {
                             "type": "string",
                             "format": "duration"
                         }
                     },
-                    "required": ["id", "type", "awardedBy"]
+                    "required": [
+                        "id",
+                        "type",
+                        "awardedBy"
+                    ]
                 },
                 "contactPoint": {
                     "$ref": "#/definitions/contactPoint",
                     "description": "Contact point details of the group."
                 }
             },
-            "required": ["id", "type", "hasClaim", "contactPoint"]
+            "required": [
+                "id",
+                "type",
+                "hasClaim",
+                "contactPoint"
+            ]
         },
         "displayParameter": {
             "$ref": "#/definitions/displayParameter",
@@ -154,10 +170,16 @@
                 },
                 "type": {
                     "type": "string",
-                    "enum": ["ShaclValidator2017", "JsonSchema"]
+                    "enum": [
+                        "ShaclValidator2017",
+                        "JsonSchema"
+                    ]
                 }
             },
-            "required": ["id", "type"]
+            "required": [
+                "id",
+                "type"
+            ]
         },
         "credentialProfiles": {
             "$ref": "#/definitions/concept",
@@ -185,7 +207,9 @@
                 },
                 "type": {
                     "type": "string",
-                    "enum": ["DisplayParameter"],
+                    "enum": [
+                        "DisplayParameter"
+                    ],
                     "description": "Defines the type of object."
                 },
                 "title": {
@@ -201,7 +225,9 @@
                         },
                         "type": {
                             "type": "string",
-                            "enum": ["IndividualDisplay"],
+                            "enum": [
+                                "IndividualDisplay"
+                            ],
                             "description": "Defines the type of object."
                         },
                         "displayDetail": {
@@ -213,7 +239,9 @@
                                 },
                                 "type": {
                                     "type": "string",
-                                    "enum": ["DisplayDetail"],
+                                    "enum": [
+                                        "DisplayDetail"
+                                    ],
                                     "description": "Defines the type of object."
                                 },
                                 "image": {
@@ -224,13 +252,22 @@
                                     "type": "integer"
                                 }
                             },
-                            "required": ["id", "type", "image"]
+                            "required": [
+                                "id",
+                                "type",
+                                "image"
+                            ]
                         },
                         "language": {
                             "$ref": "#/definitions/concept"
                         }
                     },
-                    "required": ["id", "type", "language", "displayDetail"]
+                    "required": [
+                        "id",
+                        "type",
+                        "language",
+                        "displayDetail"
+                    ]
                 },
                 "language": {
                     "$ref": "#/definitions/concept"
@@ -243,7 +280,12 @@
                     "description": "Description of the credential."
                 }
             },
-            "required": ["id", "type", "title", "language"]
+            "required": [
+                "id",
+                "type",
+                "title",
+                "language"
+            ]
         },
         "concept": {
             "type": "object",
@@ -265,10 +307,17 @@
                 "type": {
                     "type": "string",
                     "const": "Concept",
-                    "enum": ["Concept"]
+                    "enum": [
+                        "Concept"
+                    ]
                 }
             },
-            "required": ["id", "type", "inScheme", "prefLabel"]
+            "required": [
+                "id",
+                "type",
+                "inScheme",
+                "prefLabel"
+            ]
         },
         "conceptScheme": {
             "type": "object",
@@ -280,10 +329,15 @@
                 "type": {
                     "type": "string",
                     "const": "ConceptScheme",
-                    "enum": ["ConceptScheme"]
+                    "enum": [
+                        "ConceptScheme"
+                    ]
                 }
             },
-            "required": ["id", "type"]
+            "required": [
+                "id",
+                "type"
+            ]
         },
         "languageMap": {
             "type": "object",
@@ -302,7 +356,6 @@
                 "id": {
                     "type": "string",
                     "format": "uri",
-                    "const": "urn:epass:contactPoint:1",
                     "description": "A unique URI identifier for the contact point."
                 },
                 "type": {
@@ -316,7 +369,6 @@
                         "id": {
                             "type": "string",
                             "format": "uri",
-                            "const": "mailto:",
                             "description": "A unique URI identifier for the email address."
                         },
                         "type": {
@@ -325,11 +377,18 @@
                             "description": "The type of the email address."
                         }
                     },
-                    "required": ["id", "type"],
+                    "required": [
+                        "id",
+                        "type"
+                    ],
                     "additionalProperties": false
                 }
             },
-            "required": ["id", "type", "emailAddress"],
+            "required": [
+                "id",
+                "type",
+                "emailAddress"
+            ],
             "additionalProperties": false
         },
         "degreeProgramme": {
@@ -350,7 +409,11 @@
                 },
                 "status": {
                     "type": "string",
-                    "enum": ["current", "withoutDegree", "withDegree"]
+                    "enum": [
+                        "current",
+                        "withoutDegree",
+                        "withDegree"
+                    ]
                 },
                 "currentEcts": {
                     "type": "number"
@@ -371,7 +434,11 @@
                     "format": "date-time"
                 }
             },
-            "required": ["id", "type", "programmeTitle"]
+            "required": [
+                "id",
+                "type",
+                "programmeTitle"
+            ]
         },
         "organisation": {
             "type": "object",
@@ -420,13 +487,22 @@
                             "description": "Spatial information related to the legal identifier."
                         }
                     },
-                    "required": ["id", "type", "spatial"]
+                    "required": [
+                        "id",
+                        "type",
+                        "spatial"
+                    ]
                 },
                 "homepage": {
                     "$ref": "#/definitions/webResource"
                 }
             },
-            "required": ["id", "type", "location", "legalName"],
+            "required": [
+                "id",
+                "type",
+                "location",
+                "legalName"
+            ],
             "additionalProperties": false
         },
         "location": {
@@ -451,7 +527,11 @@
                     "description": "Location description."
                 }
             },
-            "required": ["id", "type", "address"],
+            "required": [
+                "id",
+                "type",
+                "address"
+            ],
             "additionalProperties": false
         },
         "address": {
@@ -488,10 +568,18 @@
                             "$ref": "#/definitions/languageMap"
                         }
                     },
-                    "required": ["id", "type", "noteLiteral"]
+                    "required": [
+                        "id",
+                        "type",
+                        "noteLiteral"
+                    ]
                 }
             },
-            "required": ["id", "type", "countryCode"],
+            "required": [
+                "id",
+                "type",
+                "countryCode"
+            ],
             "additionalProperties": false
         },
         "mediaObject": {
@@ -548,7 +636,11 @@
                     "description": "The URL of the web resource."
                 }
             },
-            "required": ["id", "type", "contentURL"],
+            "required": [
+                "id",
+                "type",
+                "contentURL"
+            ],
             "additionalProperties": false
         }
     }

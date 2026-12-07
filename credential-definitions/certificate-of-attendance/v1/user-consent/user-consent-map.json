@@ -1,13 +1,18 @@
 {
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
     "fullName": "identity-profile",
+    "emailAddress": "identity-profile",
     "achievementTitle": "education-qualifications",
     "achievementDescription": "education-qualifications",
+    "qualificationTitle": "education-qualifications",
     "country": "identity-profile",
     "address": "identity-profile",
-    "location":"education-qualifications",
+    "location": "education-qualifications",
     "url": "education-qualifications",
-    "startDate" : "education-qualifications",
+    "startDate": "education-qualifications",
     "endDate": "education-qualifications",
     "workload": "education-qualifications",
-    "awardingStatement": "education-qualifications"
+    "displayLanguage": "credential-info"
 }

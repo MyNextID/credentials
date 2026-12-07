@@ -1,9 +1,16 @@
 {
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
     "fullName": "Full name",
+    "emailAddress": "Email address",
+    "achievementTitle": "Achievement title",
+    "achievementDescription": "Achievement description",
     "dateOfBirth": "Date of birth",
     "placeOfBirth": "Country of birth",
     "fullAddress": "City of birth",
     "studentNumber": "Student number",
-    "academicYear":"Academic Year",
-    "programmeTitle": "Programme Title"
+    "academicYear": "Academic Year",
+    "programmeTitle": "Programme Title",
+    "displayLanguage": "Display language"
 }
