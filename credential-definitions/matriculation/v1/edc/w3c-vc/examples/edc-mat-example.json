@@ -221,8 +221,29 @@
             },
             "page": 1,
             "type": "DisplayDetail"
-          }
-        
+          },
+        "id": "urn:epass:individualDisplay:1",
+        "language": {
+          "id": "http://publications.europa.eu/resource/authority/language/ENG",
+          "inScheme": {
+            "id": "http://publications.europa.eu/resource/authority/language",
+            "type": "ConceptScheme"
+          },
+          "notation": "language",
+          "prefLabel": {
+            "de": "Englisch",
+            "en": "English",
+            "es": "Inglés",
+            "eu": "Ingelesa",
+            "fi": "Englanti",
+            "hr": "Engleski",
+            "it": "Inglese",
+            "pl": "Angielski",
+            "sl": "Angleščina"
+          },
+          "type": "Concept"
+        },
+        "type": "IndividualDisplay"
       },
      
     "language": {
