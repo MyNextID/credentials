@@ -1,24 +1,56 @@
 {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Age verification",
-    "type": "object",
-    "required": ["docType", "namespace"],
-    "additionalProperties": false,
-    "properties": {
-      "docType": {
-        "type": "string",
-        "const": "eu.europa.ec.av.1"
-      },
-      "namespace": {
-        "type": "object",
-        "required": ["eu.europa.ec.av.1"],
-        "additionalProperties": false,
-        "properties": {
-          "eu.europa.ec.av.1": {
-            "$ref": "./eu.europa.ec.av.1-schema.json"
-          }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Age verification",
+  "type": "object",
+  "required": ["docType", "namespace", "validityInfo"],
+  "additionalProperties": false,
+  "properties": {
+    "docType": {
+      "type": "string",
+      "const": "eu.europa.ec.av.1"
+    },
+    "namespace": {
+      "type": "object",
+      "required": ["eu.europa.ec.av.1"],
+      "additionalProperties": false,
+      "properties": {
+        "eu.europa.ec.av.1": {
+          "$ref": "./eu.europa.ec.av.1-schema.json"
+        }
+      }
+    },
+    "validityInfo": {
+      "title": "Validity information",
+      "description": "MSO validity information (ISO/IEC 18013-5, ValidityInfo).",
+      "type": "object",
+      "required": ["signed", "validFrom", "validUntil"],
+      "additionalProperties": false,
+      "properties": {
+        "signed": {
+          "title": "Signed",
+          "description": "Date and time the MSO was signed.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "validFrom": {
+          "title": "Valid from",
+          "description": "Date and time from which the MSO signature is valid.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "title": "Valid until",
+          "description": "Date and time until which the MSO signature is valid.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "expectedUpdate": {
+          "title": "Expected update",
+          "description": "Date and time at which the issuer expects to re-sign the MSO (optional).",
+          "type": "string",
+          "format": "date-time"
         }
       }
     }
   }
-  
+}
