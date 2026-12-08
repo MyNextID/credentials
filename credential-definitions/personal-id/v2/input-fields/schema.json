@@ -105,6 +105,10 @@
             "title": "Personal administrative number",
             "description": "A unique personal number assigned to the person by the identification data provider, with usage policies defined by the issuing authority.",
             "type": "string"
+        },"documentNumber": {
+            "title": "Document number",
+            "description": "A number for the PID, assigned by the PID provider.",
+            "type": "string"
         },
         "sex": {
             "title": "Sex",

@@ -34,6 +34,11 @@
             "description": "Date of birth of the recipient of this credential",
             "type": "string",
             "format": "date"
+        },"documentNumber": {
+            "title": "Document number",
+            "description": "The licence number assigned by the issuing authority.",
+            "type": "string",
+            "maxLength": 150
         },
         "portrait": {
             "title": "Portrait",
@@ -101,6 +106,12 @@
             "title": "Undistinguishing sign",
             "description": "",
             "type": "string"
+        },
+        "administrativeNumber": {
+            "title": "Administrative number",
+            "description": "An audit control number assigned by the issuing authority.",
+            "type": "string",
+            "maxLength": 150
         },
         "sex": {
             "title": "Sex",
@@ -226,10 +237,11 @@
             "contentEncoding": "base64"
         }
     },
-    "required": [
+     "required": [
         "familyName",
         "givenName",
         "birthDate",
+        "documentNumber",
         "portrait",
         "drivingPrivileges",
         "unDistinguishingSign"
