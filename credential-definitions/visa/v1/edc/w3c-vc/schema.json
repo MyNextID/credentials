@@ -423,6 +423,36 @@
                     "$ref": "#/definitions/languageMap",
                     "description": "Legal name of the organisation in various languages."
                 },
+                "eIDASIdentifier": {
+                    "type": "object",
+                    "description": "eIDAS legal identifier of the organisation.",
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "A unique URI identifier for the legal identifier."
+                        },
+                        "type": {
+                            "type": "string",
+                            "const": "LegalIdentifier",
+                            "description": "The type of the legal identifier."
+                        },
+                        "notation": {
+                            "type": "string",
+                            "description": "Notation or code for the legal identifier."
+                        },
+                        "spatial": {
+                            "$ref": "#/definitions/concept",
+                            "description": "Country that issued the legal identifier."
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "type",
+                        "notation",
+                        "spatial"
+                    ]
+                },
                 "registration": {
                     "type": "object",
                     "properties": {
