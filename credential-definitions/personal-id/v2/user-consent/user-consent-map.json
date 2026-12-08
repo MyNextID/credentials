@@ -17,5 +17,6 @@
     "mobilePhoneNumber":  "identity-profile",
     "portrait":  "identity-profile",
     "personalAdministrativeNumber": "identity-profile",
+    "documentNumber": "credential-info",
     "sex": "identity-profile"
 }

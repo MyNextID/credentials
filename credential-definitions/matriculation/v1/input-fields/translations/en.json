@@ -1,14 +1,20 @@
 {
-    "credentialTitle": "Credential title",
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
     "fullName": "Full name",
+    "emailAddress": "Email address",
+    "achievementTitle": "Achievement title",
+    "achievementDescription": "Achievement description",
     "dateOfBirth": "Date of birth",
     "personTitle": "Person title",
-    "studentNumber":  "Student number",
-    "currentEcts":  "Current ECTS",
+    "studentNumber": "Student number",
+    "currentEcts": "Current ECTS",
     "maxEcts": "Max ECTS",
     "deadline": "Deadline",
-    "matriculationStart":"Matriculation Start",
+    "matriculationStart": "Matriculation Start",
     "matriculationEnd": "Matriculation End",
-    "programmeTitle":  "Programme Title",
-    "programmeStatus": "Status"
+    "programmeTitle": "Programme Title",
+    "programmeStatus": "Status",
+    "displayLanguage": "Display language"
 }

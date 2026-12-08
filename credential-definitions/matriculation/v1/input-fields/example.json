@@ -1,20 +1,36 @@
 {
-
-    "credentialTitle":{
+    "displayTitle": {
         "en": "Confirmation of Matriculation for Spring Semester 2025"
     },
-    "fullName":{
+    "displayDescription": {
+        "en": "is awarded to"
+    },
+    "displayImage": "https://example.com/images/matriculation.png",
+    "fullName": {
         "en": "John Doe"
-    },"dateOfBirth":"1990-01-01T00:00:00Z",
-    "personTitle":{
+    },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Title of Activity"
+    },
+    "achievementDescription": {
+        "en": "Here you should describe the activity of the event for which the recipient is receiving the Confirmation of Matriculation for Spring Semester 2025."
+    },
+    "dateOfBirth": "1990-01-01T00:00:00Z",
+    "personTitle": {
         "en": ""
-    },"studentNumber": "12-345-678", 
-    "currentEcts":0,
+    },
+    "studentNumber": "12-345-678",
+    "currentEcts": 0,
     "maxEcts": 15,
-    "deadline": "2026-12-01T00:00:00Z", 
-    "matriculationStart":"2026-01-01T00:00:00Z",
+    "deadline": "2026-12-01T00:00:00Z",
+    "matriculationStart": "2026-01-01T00:00:00Z",
     "matriculationEnd": "2026-12-01T00:00:00Z",
-    "programmeTitle":{
+    "programmeTitle": {
         "en": "Mechanical Engineering BSc"
-    }, "programmeStatus":"withDegree"
+    },
+    "programmeStatus": "withDegree",
+    "displayLanguage": {
+        "en": "English"
+    }
 }

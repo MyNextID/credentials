@@ -1,21 +1,25 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Mobile Driving Licence (mDL) - v1",
+    "$id": "https://github.com/MyNextID/credentials/credential-definitions/age-verification/v1/input-fields/schema.json",
+    "title": "Age Verification (Proof of Age) - v1",
+    "description": "Format-agnostic input fields for the EU Proof of Age attestation (docType eu.europa.ec.av.1). Only age-over flags are allowed.",
     "type": "object",
-    "patternProperties": {
-        "^ageOver\\d+$": {
-            "type": "boolean",
-            "title": "Age over NN",
-            "description": "Dynamic age-over flags, e.g., ageOver18, ageOver21."
-        }
-    },
     "properties": {
         "ageOver18": {
-            "title": "Age over 18",
-            "description": "Indicates whether the user is above 18.",
-            "type": "boolean"
+        "title": "Age over 18",
+        "description": "Indicates whether the user is above 18. Present in all Proof of Age attestations.",
+        "type": "boolean"
         }
-    }, "required": [
-        "ageOver18"
-    ]
+    },
+    "patternProperties": {
+        "^ageOver(0[1-9]|[1-9][0-9])$": {
+        "title": "Age over NN",
+        "description": "Indicates whether the user is currently over NN years of age (NN = 01-99). Multiple entries may be provided.",
+        "type": "boolean"
+        }
+    },
+    "required": ["ageOver18"],
+    "additionalProperties": false,
+    "minProperties": 1,
+    "maxProperties": 100
 }

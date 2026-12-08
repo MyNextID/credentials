@@ -17,5 +17,6 @@
     "mobilePhoneNumber":"Phone number", 
     "portrait": "Portrait",
     "personalAdministrativeNumber": "Personal administrative number",
+    "documentNumber": "Document number",
     "sex": "Sex"
 }

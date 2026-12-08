@@ -1,13 +1,20 @@
 {
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
     "fullName": "Full name",
-    "dateOfBirth": "Date of birth", 
+    "emailAddress": "Email address",
+    "achievementTitle": "Achievement title",
+    "achievementDescription": "Achievement description",
+    "dateOfBirth": "Date of birth",
     "identityNumber": "Identity Number",
     "studentDiscount": "Student Discount",
-    "studentId":  "Student ID",
+    "studentId": "Student ID",
     "asvzAuthorization": "ASVZ Authorization",
     "vsethMembership": "VSETH Membership",
-    "cardNumber":  "Card Number",
+    "cardNumber": "Card Number",
     "libraryCode": "Library Code",
-    "organisationalResponsibility":"Organisational Responsibility",
-    "professionalRole":  "Professional Role"
+    "organisationalResponsibility": "Organisational Responsibility",
+    "professionalRole": "Professional Role",
+    "displayLanguage": "Display language"
 }

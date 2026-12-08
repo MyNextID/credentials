@@ -6,5 +6,12 @@
     "locationFrom": "Location from",
     "locationTo": "Location to",
     "gateNumber" : "Gate number",
-    "seatNumber":  "Seat number"
+    "seatNumber":  "Seat number",
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
+    "emailAddress": "Email address",
+    "achievementTitle": "Achievement title",
+    "achievementDescription": "Achievement description",
+    "displayLanguage": "Display language"
 }

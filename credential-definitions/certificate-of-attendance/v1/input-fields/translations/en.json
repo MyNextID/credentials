@@ -1,7 +1,12 @@
 {
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
     "fullName": "Full name",
+    "emailAddress": "Email address",
     "achievementTitle": "Achievement title",
     "achievementDescription": "Achievement description",
+    "qualificationTitle": "Qualification title",
     "country": "Country",
     "address": "Address",
     "location": "Location",
@@ -9,5 +14,5 @@
     "startDate": "Start Date",
     "endDate": "End Date",
     "workload": "Duration in hours",
-    "awardingStatement": "Awarding statement"
+    "displayLanguage": "Display language"
 }

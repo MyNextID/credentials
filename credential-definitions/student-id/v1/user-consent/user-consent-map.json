@@ -1,13 +1,20 @@
 {
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
     "fullName": "identity-profile",
+    "emailAddress": "identity-profile",
+    "achievementTitle": "education-qualifications",
+    "achievementDescription": "education-qualifications",
     "dateOfBirth": "identity-profile",
     "identityNumber": "identity-profile",
     "studentDiscount": "auth-privileges",
     "studentId": "identity-profile",
     "asvzAuthorization": "auth-privileges",
     "vsethMembership": "auth-privileges",
-    "cardNumber":"auth-privileges",
+    "cardNumber": "auth-privileges",
     "libraryCode": "auth-privileges",
     "organisationalResponsibility": "auth-privileges",
-    "professionalRole": "auth-privileges"
+    "professionalRole": "auth-privileges",
+    "displayLanguage": "credential-info"
 }
