@@ -17,8 +17,6 @@
         "en": "Single entry tourist visa for a stay of up to 60 hours."
     },
     "durationOfStay": "PT60H",
-    "issuanceDate": "2026-01-02T15:04:05Z",
-    "validUntil": "2030-01-02T15:04:05Z",
     "visaNumber": "123456",
     "passportNumber": "654321",
     "placeOfIssue": {

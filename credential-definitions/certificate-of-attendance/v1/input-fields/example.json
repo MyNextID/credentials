@@ -19,10 +19,10 @@
     "qualificationTitle": {
         "en": "Title of your Conference"
     },
-    "country": {
+    "eventCountry": {
         "en": "Slovenia"
     },
-    "address": {
+    "eventAddress": {
         "en": "A Great Address 2, 2025 Spicetown"
     },
     "location": {

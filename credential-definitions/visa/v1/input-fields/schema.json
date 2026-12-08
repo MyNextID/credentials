@@ -94,18 +94,6 @@
             "type": "string",
             "format": "duration"
         },
-        "issuanceDate": {
-            "title": "Issuance date",
-            "description": "The date and time when the credential was issued, formatted in ISO 8601 (YYYY-MM-DDThh:mm:ssZ)",
-            "type": "string",
-            "format": "date-time"
-        },
-        "validUntil": {
-            "title": "Valid until",
-            "description": "The date and time until the credential is valid, formatted in ISO 8601 (YYYY-MM-DDThh:mm:ssZ)",
-            "type": "string",
-            "format": "date-time"
-        },
         "visaNumber": {
             "title": "Visa number",
             "description": "The official visa number",

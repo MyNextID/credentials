@@ -101,9 +101,9 @@
             },
             "additionalProperties": false
         },
-        "country": {
-            "title": "Country",
-            "description": "The full country name in text format (e.g., not an ISO code)",
+        "eventCountry": {
+            "title": "Event country",
+            "description": "Country where the event took place, as a full country name (not an ISO code).",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
@@ -114,9 +114,9 @@
             },
             "additionalProperties": false
         },
-        "address": {
-            "title": "Address",
-            "description": "The recipient's full address, including street details and city",
+        "eventAddress": {
+            "title": "Event address",
+            "description": "Full address of the event venue, including street details and city.",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
@@ -185,8 +185,8 @@
         "fullName",
         "achievementTitle",
         "qualificationTitle",
-        "country",
-        "address",
+        "eventCountry",
+        "eventAddress",
         "url"
     ]
 }
