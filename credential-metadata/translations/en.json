@@ -19,6 +19,13 @@
   "awardingBodyRegistrationId": "Awarding body registration ID",
   "issued": "Issued",
   "validFrom": "Valid from",
+  "validUntil": "Valid until",
+  "expectedUpdate": "Expected update",
   "issuanceDate": "Issuance date",
+  "expiryDate": "Expiry date",
+  "issuingCountry": "Issuing country",
+  "issuingJurisdiction": "Issuing jurisdiction",
+  "trustAnchor": "Trust anchor",
+  "locationStatus": "Status location",
   "credentialProfile": "Credential profile"
 }
