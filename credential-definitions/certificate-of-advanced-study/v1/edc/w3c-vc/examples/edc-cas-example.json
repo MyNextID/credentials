@@ -36,7 +36,6 @@
       "type": "ContactPoint"
     },
       "dateOfBirth": "1990-01-01T15:00:00Z",
-    "ectsPoints": 10,
     "placeOfBirth": {
       "address": {
         "countryCode": {

@@ -120,11 +120,6 @@
             },
             "additionalProperties": false
         },
-        "ectsPoints": {
-            "title": "ECTS points",
-            "description": "ECTS points of the recipient of this credential",
-            "type": "number"
-        },
         "displayLanguage": {
             "title": "Display language",
             "description": "A mapping of language codes to string values.",
@@ -147,7 +142,6 @@
         "achievementTitle",
         "dateOfBirth",
         "placeOfBirth",
-        "fullAddress",
-        "ectsPoints"
+        "fullAddress"
     ]
 }

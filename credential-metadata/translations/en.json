@@ -22,6 +22,7 @@
   "validUntil": "Valid until",
   "expectedUpdate": "Expected update",
   "issuanceDate": "Issuance date",
+  "issueDate": "Issue date",
   "expiryDate": "Expiry date",
   "issuingCountry": "Issuing country",
   "issuingJurisdiction": "Issuing jurisdiction",

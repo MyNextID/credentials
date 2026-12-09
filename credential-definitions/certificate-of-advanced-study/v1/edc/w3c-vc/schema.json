@@ -82,9 +82,6 @@
                 "placeOfBirth": {
                     "$ref": "#/definitions/location"
                 },
-                "ectsPoints": {
-                    "type": "number"
-                },
                 "qrCode": {
                     "type": "string",
                     "description": "Base64 encoded QR-code content."
@@ -149,8 +146,7 @@
                 "hasClaim",
                 "contactPoint",
                 "dateOfBirth",
-                "placeOfBirth",
-                "ectsPoints"
+                "placeOfBirth"
             ]
         },
         "displayParameter": {
@@ -181,6 +177,66 @@
         "credentialProfiles": {
             "$ref": "#/definitions/concept",
             "description": "An object defining profiles applicable to the credential."
+        },
+        "evidence": {
+            "description": "Evidence supporting the credential.",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/evidence"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/evidence"
+                    },
+                    "minItems": 1
+                }
+            ]
+        },
+        "status": {
+            "description": "Status information (revocation, suspension) for the credential.",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/statusListEntry"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/statusListEntry"
+                    },
+                    "minItems": 1
+                }
+            ]
+        },
+        "cnf": {
+            "type": "object",
+            "description": "Holder key binding (confirmation claim, RFC 7800).",
+            "properties": {
+                "jwk": {
+                    "type": "object",
+                    "description": "Public JSON Web Key of the holder (RFC 7517).",
+                    "properties": {
+                        "kty": {
+                            "type": "string"
+                        },
+                        "crv": {
+                            "type": "string"
+                        },
+                        "x": {
+                            "type": "string"
+                        },
+                        "y": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "kty"
+                    ]
+                }
+            },
+            "required": [
+                "jwk"
+            ]
         }
     },
     "required": [
@@ -618,6 +674,102 @@
                 "id",
                 "type",
                 "contentURL"
+            ],
+            "additionalProperties": false
+        },
+        "evidence": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "A unique URI identifier for the evidence."
+                },
+                "type": {
+                    "type": "string",
+                    "const": "Evidence",
+                    "description": "The type of the evidence."
+                },
+                "dcType": {
+                    "type": "object",
+                    "description": "Type of the evidence (concept from the evidence-type vocabulary).",
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "A unique URI identifier for the concept."
+                        },
+                        "type": {
+                            "type": "string",
+                            "const": "Concept"
+                        },
+                        "inScheme": {
+                            "$ref": "#/definitions/conceptScheme"
+                        },
+                        "prefLabel": {
+                            "$ref": "#/definitions/languageMap"
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "type",
+                        "inScheme"
+                    ]
+                },
+                "evidenceStatement": {
+                    "type": "string",
+                    "description": "Statement describing the evidence."
+                },
+                "prefLabel": {
+                    "$ref": "#/definitions/languageMap"
+                }
+            },
+            "required": [
+                "id",
+                "type"
+            ],
+            "additionalProperties": false
+        },
+        "statusListEntry": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "A unique URI identifier for the status entry."
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "StatusList2021Entry"
+                    ],
+                    "description": "The type of the status entry."
+                },
+                "statusPurpose": {
+                    "type": "string",
+                    "enum": [
+                        "revocation",
+                        "suspension"
+                    ],
+                    "description": "Purpose of the status entry."
+                },
+                "statusListIndex": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$",
+                    "description": "Index of the credential in the status list."
+                },
+                "statusListCredential": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the status list credential."
+                }
+            },
+            "required": [
+                "id",
+                "type",
+                "statusPurpose",
+                "statusListIndex",
+                "statusListCredential"
             ],
             "additionalProperties": false
         }

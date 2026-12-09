@@ -44,6 +44,7 @@
   "validUntil": "2027-11-20T09:00:00Z",
   "expectedUpdate": "2027-05-20T09:00:00Z",
   "issuanceDate": "2026-11-20T09:00:00Z",
+  "issueDate": "2026-11-20",
   "expiryDate": "2031-11-20",
   "issuingCountry": "SI",
   "issuingJurisdiction": "SI-061",

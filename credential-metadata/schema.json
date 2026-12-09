@@ -210,8 +210,15 @@
     },
     "issuanceDate": {
       "title": "Issuance date",
-      "description": "Date (and if possible time) of issuance of the credential or document.",
-      "$ref": "#/$defs/dateOrDateTime"
+      "description": "Date and time of issuance of the credential or document.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "issueDate": {
+      "title": "Issue date",
+      "description": "Date of issuance of the credential or document, date only (YYYY-MM-DD). Use for formats that accept only a date (e.g. ISO 18013-5 issue_date).",
+      "type": "string",
+      "format": "date"
     },
     "expiryDate": {
       "title": "Expiry date",
@@ -255,12 +262,17 @@
       "additionalProperties": false
     }
   },
- 
   "$defs": {
     "dateOrDateTime": {
       "anyOf": [
-        { "type": "string", "format": "date" },
-        { "type": "string", "format": "date-time" }
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "string",
+          "format": "date-time"
+        }
       ]
     }
   }

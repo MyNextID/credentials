@@ -71,9 +71,9 @@ Example (EDC, W3C VC):
 
 ```json
 {
-  "issuerName": "/issuer/legalName",
-  "country": "/issuer/location/address/countryCode/prefLabel",
-  "locationDescription": "/issuer/location/description"
+  "issuerName": "$.issuer.legalName",
+  "country": "$.issuer.location.address.countryCode.prefLabel",
+  "locationDescription": "$.issuer.location.description"
 }
 ```
 
@@ -81,8 +81,8 @@ Example (Open Badge, W3C VC), with a field that has no equivalent:
 
 ```json
 {
-  "issuerName": "/issuer/name",
-  "country": "/issuer/address/addressCountry",
+  "issuerName": "$.issuer.name",
+  "country": "$.issuer.address.addressCountry",
 }
 ```
 
