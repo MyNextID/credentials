@@ -17,8 +17,6 @@ degree-certificate
 matriculation
 
 microcredential
-- credential-definitions/microcredential/v1/open-badge/w3c-vc/input-fields-to-credential-map.json: key learningOutcome found in input-fields-to-credential-map.json is missing in credential-definitions/microcredential/v1/input-fields/example.json
-- credential-definitions/microcredential/v1/open-badge/w3c-vc/input-fields-to-credential-map.json: key escoSkill found in input-fields-to-credential-map.json is missing in credential-definitions/microcredential/v1/input-fields/example.json
 
 mobile-driving-licence
 
@@ -28,5 +26,5 @@ student-id
 
 visa
 
-Credential-definitions folder structure validation failed
+Credential-definitions folder structure is valid
 

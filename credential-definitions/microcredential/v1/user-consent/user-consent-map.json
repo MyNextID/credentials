@@ -16,9 +16,12 @@
     "language": "education-qualifications",
     "ectsPoints": "education-qualifications",
     "creditPointFramework": "education-qualifications",
-    "learningOutcomes": "education-qualifications",
-    "title": "education-qualifications",
-    "escoSkills": "education-qualifications",
+    "learningOutcomes": {
+        "mapsTo": "education-qualifications",
+        "escoSkills": {
+            "mapsTo": "education-qualifications"
+        }
+    },
     "assessmentTitle": "education-qualifications",
     "assessmentDate": "education-qualifications",
     "gradeAchieved": "education-qualifications",

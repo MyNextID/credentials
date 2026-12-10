@@ -16,9 +16,12 @@
     "language": "Language",
     "ectsPoints": "ECTS points",
     "creditPointFramework": "Credit point framework",
-    "learningOutcomes": "Learning outcomes",
-    "title": "Title",
-    "escoSkills": "ESCO skills",
+    "learningOutcomes": {
+        "title": "Learning outcomes",
+        "escoSkills": {
+            "title": "ESCO skills"
+        }
+    },
     "assessmentTitle": "Assessment title",
     "assessmentDate": "Assessment date",
     "gradeAchieved": "Grade achieved",

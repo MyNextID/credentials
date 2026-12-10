@@ -22,11 +22,11 @@ const profilesWithFormats = {
     "eudi.pid": ["sd-jwt-vc","mdoc"],
 }
 
-// Keys that live inside array items of example.json (e.g. learningOutcomes[].title).
-// Only translation and user-consent files may list them at the top level.
-const allowedNestedKeys = {
-    "learningOutcomes": ["title", "escoSkills"]
-};
+// Reserved key holding the value of a structured (nested) entry itself, e.g.
+//   translations:  "learningOutcomes": { "title": "Learning outcomes", "escoSkills": { "title": "ESCO skills" } }
+//   user consent:  "learningOutcomes": { "mapsTo": "education-qualifications", "escoSkills": { "mapsTo": "..." } }
+const TRANSLATION_VALUE_KEY = "title";   // input-fields/translations/<lang>.json
+const USER_CONSENT_VALUE_KEY = "mapsTo"; // user-consent/user-consent-map.json
 
 const userConsentGroupsFilePath = "./resources/user-consent/consent-groups.json"
 const userConsentGroups = readJson(userConsentGroupsFilePath)
@@ -75,15 +75,106 @@ function isValidJson(filePath) {
     }
 }
 
-function isAllowedNestedKey(key, exampleJson) {
-    return Object.entries(allowedNestedKeys).some(([parent, children]) =>
-        children.includes(key) &&
-        Array.isArray(exampleJson[parent]) &&
-        exampleJson[parent].some((item) => item && typeof item === "object" && Object.hasOwn(item, key))
-    );
+// Returns the nested properties of an input field (for arrays: the properties of its items).
+// Language maps (x-format: languageMap) are leaves and have no nested properties.
+function getChildSchemaProperties(property) {
+    if (!property || typeof property !== "object" || property["x-format"] === "languageMap") {
+        return undefined;
+    }
+    if (property.type === "array") {
+        return getChildSchemaProperties(property.items);
+    }
+    return property.properties;
 }
 
-function crossCheckJsonKeys(json1, json2, json1Path, json2Path, fileName, allowNested = false, requireAllExampleKeys = true) {
+// Validates entries of translation and user-consent files against the input schema. Each entry is either
+//   "field": "value"
+// or a structured entry for fields with nested input fields:
+//   "field": { "<valueKey>": "value", "<nestedField>": "value" | { "<valueKey>": "value", ... } }
+// options.valueKey: reserved key for the value of the field itself ("title" / "mapsTo").
+// options.requireNested: when true, every nested input field must be present once the structured form
+//   is used (except one named like valueKey, which cannot be expressed). When false, nested fields are
+//   optional and inherit the value of their parent (user consent).
+// options.onValue(value, key): called for every value (e.g. to validate consent groups).
+function checkStructuredEntries(json, schemaProperties, filePath, options, parentKey) {
+    const { valueKey, requireNested, onValue } = options;
+    Object.entries(json).forEach(([key, value]) => {
+        const fullKey = parentKey ? parentKey + "." + key : key;
+        if (typeof value === "string") {
+            onValue(value, fullKey);
+            return;
+        }
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            validationError("- " + filePath + ": key " + fullKey + " must be a string or an object with a '" + valueKey + "'");
+            return;
+        }
+        if (typeof value[valueKey] !== "string") {
+            validationError("- " + filePath + ": key " + fullKey + " must define a '" + valueKey + "' string");
+        } else {
+            onValue(value[valueKey], fullKey + "." + valueKey);
+        }
+        const children = getChildSchemaProperties(schemaProperties?.[key]) || {};
+        const nestedEntries = {};
+        Object.entries(value).forEach(([childKey, childValue]) => {
+            if (childKey === valueKey) {
+                return;
+            }
+            if (!Object.hasOwn(children, childKey)) {
+                validationError("- " + filePath + ": key " + fullKey + "." + childKey + " is not defined in the input schema");
+            } else {
+                nestedEntries[childKey] = childValue;
+            }
+        });
+        if (requireNested) {
+            Object.keys(children).forEach((childKey) => {
+                if (childKey !== valueKey && value[childKey] === undefined) {
+                    validationError("- " + filePath + ": nested key " + fullKey + "." + childKey + " is missing");
+                }
+            });
+        }
+        checkStructuredEntries(nestedEntries, children, filePath, options, fullKey);
+    });
+}
+
+// Checks nested credential map entries of the form { "path": "...", "items": {...} }
+// against the nested properties of the input schema.
+function checkNestedMapEntries(mapEntries, schemaProperties, mapPath, parentKey) {
+    Object.entries(mapEntries).forEach(([key, value]) => {
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            return;
+        }
+        const fullKey = parentKey ? parentKey + "." + key : key;
+        if (typeof value.path !== "string") {
+            validationError("- " + mapPath + ": nested key " + fullKey + " must define a 'path'");
+        }
+        if (value.items === undefined) {
+            validationError("- " + mapPath + ": nested key " + fullKey + " must define 'items'");
+            return;
+        }
+        if (typeof value.items !== "object") {
+            return; // e.g. "items": "@.prefLabel" maps a list of single values
+        }
+        const property = schemaProperties?.[key];
+        const itemSchema = property?.type === "array" ? property.items : property;
+        const itemProperties = itemSchema?.properties;
+        if (!itemProperties) {
+            return;
+        }
+        Object.keys(value.items).forEach((itemKey) => {
+            if (!Object.hasOwn(itemProperties, itemKey)) {
+                validationError("- " + mapPath + ": key " + fullKey + "." + itemKey + " is not defined in the input schema");
+            }
+        });
+        (itemSchema.required || []).forEach((requiredKey) => {
+            if (value.items[requiredKey] === undefined) {
+                validationError("- " + mapPath + ": required key " + fullKey + "." + requiredKey + " is missing");
+            }
+        });
+        checkNestedMapEntries(value.items, itemProperties, mapPath, fullKey);
+    });
+}
+
+function crossCheckJsonKeys(json1, json2, json1Path, json2Path, fileName, requireAllExampleKeys = true) {
     let errors = []
     let regexPrefixes = []
      Object.keys(json1).forEach((key1) => {
@@ -99,7 +190,7 @@ function crossCheckJsonKeys(json1, json2, json1Path, json2Path, fileName, allowN
                 validationError("- " + json1Path + ": pattern key " + key1 + " found in " + fileName + " is missing in " + json2Path);
             }
             regexPrefixes.push(prefix)
-          } else if(json2[key1] === undefined && !(allowNested && isAllowedNestedKey(key1, json2))) {
+          } else if(json2[key1] === undefined) {
             validationError("- " + json1Path + ": key " + key1 + " found in " + fileName + " is missing in " + json2Path);
         }
     })
@@ -185,6 +276,7 @@ entries.map(type => type.name).forEach(credentialType => {
 
         const exampleJsonFilePath = getCredentialTypePath(key) + "/input-fields/example.json"
         let exampleJson = undefined;
+        let inputSchema = undefined;
 
         // Get all folders inside the version folder.
         const folders = fs.readdirSync("./"+getCredentialTypePath(key), {withFileTypes: true});
@@ -244,6 +336,8 @@ entries.map(type => type.name).forEach(credentialType => {
                 const jsonConent = isValidJson(getCredentialTypePath(inputFieldsPath)+"/schema.json");
                 if (!jsonConent) {
                     validationError("- Invalid JSON in " + inputFieldsPath + "/schema.json");
+                }else{
+                    inputSchema = jsonConent;
                 }
             }
 
@@ -284,7 +378,16 @@ entries.map(type => type.name).forEach(credentialType => {
                             }else{
                                 // 3.a) check if example json is valid, then crossmatch example json keys with translation x.json keys
                                 if(exampleJson) {
-                                    crossCheckJsonKeys(jsonContent, exampleJson, filePath, exampleJsonFilePath, fileName, true)
+                                    crossCheckJsonKeys(jsonContent, exampleJson, filePath, exampleJsonFilePath, fileName)
+                                }
+                                // 3.a.1) Check structured entries (e.g. learningOutcomes.escoSkills) against the input schema.
+                                //        Once the structured form is used, all nested fields must be translated.
+                                if(inputSchema) {
+                                    checkStructuredEntries(jsonContent, inputSchema.properties, filePath, {
+                                        valueKey: TRANSLATION_VALUE_KEY,
+                                        requireNested: true,
+                                        onValue: () => {}
+                                    });
                                 }
                             }
                         }
@@ -313,15 +416,21 @@ entries.map(type => type.name).forEach(credentialType => {
                     validationError("- Invalid JSON in " + key + "/user-consent/user-consent-map.json");
                 }else{
                     // 3.b) Check that the key values correspond to the options defined in consent-groups.json.
-                    Object.values(consentConent).forEach((consentGroup) => {
-                        if(!userConsentGroups[consentGroup]) {
-                            validationError("- " + filePath + ": Consent group '" + consentGroup + "' is invalid. Use a consent group defined in the default groups file: " + userConsentGroupsFilePath);
+                    //      Structured entries (e.g. learningOutcomes.escoSkills) are checked against the input schema;
+                    //      nested keys are optional and inherit the consent group of their parent.
+                    checkStructuredEntries(consentConent, inputSchema?.properties, filePath, {
+                        valueKey: USER_CONSENT_VALUE_KEY,
+                        requireNested: false,
+                        onValue: (consentGroup, consentKey) => {
+                            if(!userConsentGroups[consentGroup]) {
+                                validationError("- " + filePath + ": Consent group '" + consentGroup + "' for key " + consentKey + " is invalid. Use a consent group defined in the default groups file: " + userConsentGroupsFilePath);
+                            }
                         }
                     })
 
                     // 3.c) check if example json is valid, then crossmatch example json keys with user-consent-map.json keys
                     if(exampleJson) {
-                        crossCheckJsonKeys(consentConent, exampleJson, filePath, exampleJsonFilePath, 'user-consent-map.json', true);
+                        crossCheckJsonKeys(consentConent, exampleJson, filePath, exampleJsonFilePath, 'user-consent-map.json');
                     }
                 }
             }
@@ -399,7 +508,11 @@ entries.map(type => type.name).forEach(credentialType => {
                                         // 3.c) check if example json is valid, then crossmatch example json keys with input-fields-to-credential-map.json keys
                                         const filePath = getCredentialTypePath(formatPath)+"/input-fields-to-credential-map.json";
                                         if(exampleJson) {
-                                            crossCheckJsonKeys(jsonConent, exampleJson, filePath, exampleJsonFilePath, 'input-fields-to-credential-map.json', false, false);
+                                            crossCheckJsonKeys(jsonConent, exampleJson, filePath, exampleJsonFilePath, 'input-fields-to-credential-map.json', false);
+                                        }
+                                        // 3.c.1) Check nested entries ({ "path", "items" }, e.g. learningOutcomes) against the input schema.
+                                        if(inputSchema) {
+                                            checkNestedMapEntries(jsonConent, inputSchema.properties, filePath);
                                         }
                                     }
                                 }
