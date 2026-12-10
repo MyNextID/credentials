@@ -8,3 +8,4 @@ Metadata fields are structured as key-value pairs and are shared across credenti
 - [translations](translations) – Translated metadata field labels organised by language
 - [example.json](example.json) – Example metadata for reference and testing
 - [schema.json](schema.json) – JSON Schema defining the structure and constraints of metadata fields
+- [user-consent](user-consent) – Consent group for each metadata field
