@@ -34,6 +34,11 @@ function getCredentialTypeChangelogPath(credentialType) {
     return `${getCredentialTypePath(credentialType)}/changelog.md`
 }
 
+// Shared credential metadata (fields common to all credential types)
+const credentialMetadataPath = "credential-metadata";
+const metadataTranslationsPath = credentialMetadataPath + "/translations";
+const metadataUserConsentPath = credentialMetadataPath + "/user-consent/user-consent-map.json";
+
 function getCredentialTypeVersions(credentialType){
     const entries = fs.readdirSync(`./${getCredentialTypePath(credentialType)}`, {withFileTypes: true});
     return entries.filter((e) => {
@@ -139,6 +144,42 @@ function getGitCreationDate(filePath) {
     }
 }
 
+// Builds a claim { label, group } from a consent entry and its translations.
+// Structured entries (e.g. learningOutcomes) keep a string label/group and get nested "claims".
+// Nested fields without their own consent group inherit the parent group.
+function buildClaim(consentEntry, translationEntries, langs, parentGroup) {
+    const isStructured = consentEntry !== null && typeof consentEntry === "object";
+    const group = isStructured ? (consentEntry.mapsTo ?? parentGroup) : (consentEntry ?? parentGroup);
+    const claim = { "label": {}, "group": group };
+    const childKeys = new Set();
+
+    if (isStructured) {
+        Object.keys(consentEntry).forEach(k => { if (k !== "mapsTo") childKeys.add(k); });
+    }
+    langs.forEach(lang => {
+        const t = translationEntries[lang];
+        if (t !== null && typeof t === "object") {
+            claim.label[lang] = t.title;
+            Object.keys(t).forEach(k => { if (k !== "title") childKeys.add(k); });
+        } else {
+            claim.label[lang] = t;
+        }
+    });
+
+    if (childKeys.size > 0) {
+        claim.claims = {};
+        childKeys.forEach(childKey => {
+            const childTranslations = {};
+            langs.forEach(lang => {
+                const t = translationEntries[lang];
+                childTranslations[lang] = (t !== null && typeof t === "object") ? t[childKey] : undefined;
+            });
+            claim.claims[childKey] = buildClaim(isStructured ? consentEntry[childKey] : undefined, childTranslations, langs, group);
+        });
+    }
+    return claim;
+}
+
 // 1. Get user consent groups
 
 const translations = loadTranslations(userConsentTranslationsPath);
@@ -175,8 +216,26 @@ Object.keys(claimsGroups).map((group => {
     
 }));
 
+// 2. Get shared metadata translations and consent groups
+const metadataTranslationLangs = loadTranslations(metadataTranslationsPath);
+const metadataTranslations = {};
+metadataTranslationLangs.forEach(lang => {
+    metadataTranslations[lang] = readFileOrThrow(`${metadataTranslationsPath}/${lang}.json`);
+});
+const metadataConsentMap = readFileOrThrow(metadataUserConsentPath);
 
-// 2. Get all credential types
+// Metadata fields used by a credential version = union of keys of all its metadata-fields-map entries
+function getMappedMetadataKeys(versionTypes) {
+    const keys = new Set();
+    Object.values(versionTypes?.profiles || {}).forEach(profile => {
+        Object.values(profile.formats || {}).forEach(format => {
+            Object.keys(format["metadata-fields-map"] || {}).forEach(k => keys.add(k));
+        });
+    });
+    return [...keys];
+}
+
+// 3. Get all credential types
 const credentialTypes = readFileOrThrow(credentialTypesPath);
 
 Object.keys(credentialTypes).forEach(credentialType => {
@@ -205,7 +264,8 @@ Object.keys(credentialTypes).forEach(credentialType => {
             "label": {},
             "available_languages": translations,
             "version_metadata": versionMetadata,
-            "claims":{}
+            "claims":{},
+            "metadata_claims":{}
         };
 
         // d) Get credential type label for each language 
@@ -216,20 +276,36 @@ Object.keys(credentialTypes).forEach(credentialType => {
             data.credential_types[credentialType][version]["label"][lang] = label.credential.title;
         });
 
-        // e). Get claims in human-readable translation
+         // e) Get claims in human-readable translation.
+        //    Structured entries (e.g. learningOutcomes) keep a string label/group and get nested "claims".
+        //    Nested fields without their own consent group inherit the parent group.
         const claims = readFileOrThrow(getCredentialTypeUserConsentPath(key));
 
-        Object.keys(claims).map(claim => {
-            data.credential_types[credentialType][version]["claims"][claim] = {
-                "label":{},
-                "group":claims[claim]
-            }
+        const inputFieldTranslations = {};
+        translations.forEach(lang => {
+            inputFieldTranslations[lang] = readFileOrThrow(getCredentialTypeInputFieldsTranslationPath(key, lang));
+        });
 
+        Object.keys(claims).forEach(claim => {
+            const claimTranslations = {};
             translations.forEach(lang => {
-                const inputField = readFileOrThrow(getCredentialTypeInputFieldsTranslationPath(key, lang));
-                data.credential_types[credentialType][version]["claims"][claim]["label"][lang] = inputField[claim];
+                claimTranslations[lang] = inputFieldTranslations[lang][claim];
             });
+            data.credential_types[credentialType][version]["claims"][claim] = buildClaim(claims[claim], claimTranslations, translations);
+        });
 
+         // f) Get metadata claims: only metadata fields mapped by this version's formats (see credential-types.json).
+        getMappedMetadataKeys(credentialTypes[credentialType][version]).forEach(metadataKey => {
+            if (metadataConsentMap[metadataKey] === undefined) {
+                console.error(`Missing consent group for metadata field ${metadataKey} in ${metadataUserConsentPath}`);
+                process.exit(1);
+            }
+            const metadataClaimTranslations = {};
+            metadataTranslationLangs.forEach(lang => {
+                metadataClaimTranslations[lang] = metadataTranslations[lang][metadataKey];
+            });
+            data.credential_types[credentialType][version]["metadata_claims"][metadataKey] =
+                buildClaim(metadataConsentMap[metadataKey], metadataClaimTranslations, metadataTranslationLangs);
         });
 
         //console.log(`✔ Processed ${key}`);

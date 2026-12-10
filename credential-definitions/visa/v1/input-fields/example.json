@@ -1,10 +1,22 @@
 {
+    "displayTitle": {
+        "en": "Visa"
+    },
+    "displayDescription": {
+        "en": "is issued to"
+    },
+    "displayImage": "https://example.com/images/visa.png",
     "fullName": {
         "en": "John Doe"
     },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Tourist Visa"
+    },
+    "achievementDescription": {
+        "en": "Single entry tourist visa for a stay of up to 60 hours."
+    },
     "durationOfStay": "PT60H",
-    "issuanceDate":"2026-01-02T15:04:05Z",
-    "validUntil": "2030-01-02T15:04:05Z",
     "visaNumber": "123456",
     "passportNumber": "654321",
     "placeOfIssue": {
@@ -13,11 +25,14 @@
     "nationality": {
         "en": "Slovenian"
     },
-    "dateOfBirth" : "1990-01-01T00:00:00Z",
+    "dateOfBirth": "1990-01-01T00:00:00Z",
     "typeOfVisa": {
-        "en":"Tourist Visa"
+        "en": "Tourist Visa"
     },
     "entryType": {
-        "en":"Single Entry"
+        "en": "Single Entry"
+    },
+    "displayLanguage": {
+        "en": "English"
     }
 }

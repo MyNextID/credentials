@@ -1,13 +1,18 @@
 {
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
     "fullName": "Full name",
+    "emailAddress": "Email address",
     "achievementTitle": "Achievement title",
     "achievementDescription": "Achievement description",
-    "country": "Country",
-    "address": "Address",
+    "qualificationTitle": "Qualification title",
+    "eventCountry": "Event country",
+    "eventAddress": "Event address",
     "location": "Location",
     "url": "Website",
     "startDate": "Start Date",
     "endDate": "End Date",
     "workload": "Duration in hours",
-    "awardingStatement": "Awarding statement"
+    "displayLanguage": "Display language"
 }

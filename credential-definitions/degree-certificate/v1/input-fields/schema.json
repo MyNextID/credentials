@@ -3,68 +3,161 @@
     "title": "Degree Certificate",
     "type": "object",
     "properties": {
+        "displayTitle": {
+            "title": "title",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "displayDescription": {
+            "title": "description",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "displayImage": {
+            "title": "image",
+            "description": "The image as an http(s) URL or as a base64-encoded data URI (data:image/<type>;base64,...)",
+            "type": "string",
+            "anyOf": [
+                {
+                    "title": "URL",
+                    "pattern": "^https?://\\S+$"
+                },
+                {
+                    "title": "Base64 data URI",
+                    "pattern": "^data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/]+={0,2}$"
+                }
+            ]
+        },
         "fullName": {
-            "title":"Full name",
+            "title": "Full name",
             "description": "The full name of the recipient of this credential",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
                 "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
+                    "type": "string",
+                    "description": "A string value for a specific language code."
                 }
             },
             "additionalProperties": false
-              
         },
-        "dateOfBirth":{
-            "title":"Date of birth",
+        "emailAddress": {
+            "title": "Contact point",
+            "type": "string",
+            "format": "uri"
+        },
+        "achievementTitle": {
+            "title": "Achievement title",
+            "description": "The title of the achievement awarded to the recipient",
+            "type": "object",
+            "x-format": "languageMap",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "achievementDescription": {
+            "title": "Achievement description",
+            "description": "A detailed description of the achievement, including its significance or requirements",
+            "type": "object",
+            "x-format": "languageMap",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "dateOfBirth": {
+            "title": "Date of birth",
             "description": "Date of birth of the recipient of this credential",
             "type": "string",
             "format": "date-time"
-        }, "placeOfBirth":{
+        },
+        "placeOfBirth": {
             "title": "Country of birth",
             "description": "The country where the recipient was born",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
                 "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
+                    "type": "string",
+                    "description": "A string value for a specific language code."
                 }
             },
             "additionalProperties": false
-        }, "fullAddress":{
+        },
+        "fullAddress": {
             "title": "City of birth",
             "description": "The recipient's full address, including street details and city",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
                 "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
+                    "type": "string",
+                    "description": "A string value for a specific language code."
                 }
             },
             "additionalProperties": false
-
-        },"programmeTitle": {
+        },
+        "programmeTitle": {
             "title": "Programme Title",
             "description": "The official title of the academic programme or course of study",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
                 "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
+                    "type": "string",
+                    "description": "A string value for a specific language code."
                 }
             },
             "additionalProperties": false
-        }, "studentNumber": {
+        },
+        "studentNumber": {
             "title": "Student number",
             "description": "The official student number used to uniquely identify the recipient",
             "type": "string"
+        },
+        "displayLanguage": {
+            "title": "Display language",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
         }
-    }, "required": [
+    },
+    "required": [
+        "displayTitle",
+        "displayDescription",
+        "displayImage",
+        "fullName",
+        "achievementTitle",
         "placeOfBirth",
         "fullAddress",
         "programmeTitle"

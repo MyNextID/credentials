@@ -1,4 +1,4 @@
 {
-    "ageOver18": "age_info",
-    "ageOver{{NN}}": "age_info"
+    "ageOver18": "age-info",
+    "ageOver{{NN}}": "age-info"
 }

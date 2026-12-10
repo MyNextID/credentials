@@ -11,7 +11,10 @@
     "credential-info":{
         "icon": "./icons/credential.svg"
     },
-    "age_info":{
+       "age-info":{
         "icon": "./icons/calendar.svg"
+    },
+    "issuance-details":{
+        "icon": "./icons/credential.svg"
     }
 }

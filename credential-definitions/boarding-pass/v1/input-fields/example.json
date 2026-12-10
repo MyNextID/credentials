@@ -1,12 +1,29 @@
 {
-    "fullName":  {
+    "displayTitle": {
+        "en": "Boarding Pass"
+    },
+    "displayDescription": {
+        "en": "Boarding pass for flight KL1986"
+    },
+    "displayImage": "https://example.com/images/boarding-pass.png",
+    "fullName": {
         "en": "John Doe"
+    },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Boarding Pass"
+    },
+    "achievementDescription": {
+        "en": "Boarding pass for flight KL1986 from LJU to AMS"
     },
     "flightNumber": "KL1986",
     "date": "2026-01-02T15:04:05Z",
     "boardingTime": "2026-01-02T15:04:05Z",
     "locationFrom": "Ljubljana Jože Pučnik Airport (LJU)",
     "locationTo": "Amsterdam Airport Schiphol (AMS)",
-    "gateNumber" : "A12",
-    "seatNumber":  "14C"
+    "gateNumber": "A12",
+    "seatNumber": "14C",
+    "displayLanguage": {
+        "en": "English"
+    }
 }

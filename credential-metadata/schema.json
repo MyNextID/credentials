@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Credential metadata fields",
+  "description": "Metadata fields shared across all credential types. Each credential format maps only the subset it uses (see metadata-fields-to-credential-map.json).",
+  "type": "object",
+  "properties": {
+    "legalId": {
+      "title": "Legal identifier",
+      "description": "The issuer's legal identifier (e.g. eIDAS identifier / VAT or company number).",
+      "type": "string"
+    },
+    "legalIdCountry": {
+      "title": "Legal identifier country",
+      "description": "Country that issued the issuer's legal identifier. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "issuerName": {
+      "title": "Issuer name",
+      "description": "The legal name of the issuer (for mDL and PID: the issuing authority). Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "locationDescription": {
+      "title": "Location description",
+      "description": "Description of the issuer's location. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "address": {
+      "title": "Location address",
+      "description": "The issuer's full postal address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "country": {
+      "title": "Location country name",
+      "description": "Country of the issuer's address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "The issuer's logo, as raw content (e.g. base64-encoded image data).",
+      "type": "string"
+    },
+    "homepage": {
+      "title": "Homepage",
+      "description": "URL of the issuer's homepage.",
+      "type": "string",
+      "format": "uri"
+    },
+    "registrationCountry": {
+      "title": "Registration country name",
+      "description": "Country where the issuer is registered. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "registrationId": {
+      "title": "Registration legal identifier",
+      "description": "The issuer's registration number or code.",
+      "type": "string"
+    },
+    "awardingBodyName": {
+      "title": "Awarding body name",
+      "description": "The legal name of the awarding body. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyLocationDescription": {
+      "title": "Awarding body location description",
+      "description": "Description of the awarding body's location. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyAddress": {
+      "title": "Awarding body address",
+      "description": "The awarding body's full postal address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyCountry": {
+      "title": "Awarding body country name",
+      "description": "Country of the awarding body's address. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyLogo": {
+      "title": "Awarding body logo",
+      "description": "The awarding body's logo, as raw content (e.g. base64-encoded image data).",
+      "type": "string"
+    },
+    "awardingBodyHomepage": {
+      "title": "Awarding body homepage",
+      "description": "URL of the awarding body's homepage.",
+      "type": "string",
+      "format": "uri"
+    },
+    "awardingBodyRegistrationCountry": {
+      "title": "Awarding body registration country name",
+      "description": "Country where the awarding body is registered. Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "awardingBodyRegistrationId": {
+      "title": "Awarding body registration legal identifier",
+      "description": "The awarding body's registration number or code.",
+      "type": "string"
+    },
+    "issued": {
+      "title": "Issued",
+      "description": "Date and time the credential was issued/signed. Usually set by the system. For mdoc formats this is validityInfo.signed.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "validFrom": {
+      "title": "Valid from",
+      "description": "Date and time from which the credential is valid.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "validUntil": {
+      "title": "Valid until",
+      "description": "Date and time until which the credential (signature) is valid.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "expectedUpdate": {
+      "title": "Expected update",
+      "description": "Date and time at which the issuer expects to re-sign the credential with updated data (ISO 18013-5 validityInfo.expectedUpdate).",
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuanceDate": {
+      "title": "Issuance date",
+      "description": "Date and time of issuance of the credential or document.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "issueDate": {
+      "title": "Issue date",
+      "description": "Date of issuance of the credential or document, date only (YYYY-MM-DD). Use for formats that accept only a date (e.g. ISO 18013-5 issue_date).",
+      "type": "string",
+      "format": "date"
+    },
+    "expiryDate": {
+      "title": "Expiry date",
+      "description": "Date (and if possible time) when the document expires (administrative validity, as opposed to validUntil).",
+      "$ref": "#/$defs/dateOrDateTime"
+    },
+    "issuingCountry": {
+      "title": "Issuing country",
+      "description": "ISO 3166-1 alpha-2 code of the country that issued the document.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "issuingJurisdiction": {
+      "title": "Issuing jurisdiction",
+      "description": "ISO 3166-2 subdivision code of the issuing jurisdiction; the first part must equal issuingCountry.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+    },
+    "trustAnchor": {
+      "title": "Trust anchor",
+      "description": "URL where a machine-readable version of the trust anchor used to verify the credential can be found free of charge.",
+      "type": "string",
+      "format": "uri"
+    },
+    "locationStatus": {
+      "title": "Location status",
+      "description": "Location of validity status information for the credential. The PID rulebook draft does not define an encoding yet.",
+      "type": "string"
+    },
+    "credentialProfile": {
+      "title": "Credential profile",
+      "description": "The validation profile the credential conforms to (usually a constant). Language map: keys are two-letter language codes (e.g. \"en\", \"sl\").",
+      "x-format": "languageMap",
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2}$": {
+          "type": "string",
+          "description": "A string value for a specific language code."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "dateOrDateTime": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "string",
+          "format": "date-time"
+        }
+      ]
+    }
+  }
+}

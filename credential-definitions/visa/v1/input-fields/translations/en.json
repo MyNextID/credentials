@@ -1,13 +1,18 @@
 {
+    "displayTitle": "Display title",
+    "displayDescription": "Display description",
+    "displayImage": "Display image",
     "fullName": "Full name",
+    "emailAddress": "Email address",
+    "achievementTitle": "Achievement title",
+    "achievementDescription": "Achievement description",
     "durationOfStay": "Duration of stay",
-    "issuanceDate":"Issuance date",
-    "validUntil": "Valid until",
     "visaNumber": "Visa number",
     "passportNumber": "Passport number",
     "placeOfIssue": "Place of issue",
     "nationality": "Nationality",
-    "dateOfBirth" : "Date of birth",
+    "dateOfBirth": "Date of birth",
     "typeOfVisa": "Type of visa",
-    "entryType": "Entry type"
+    "entryType": "Entry type",
+    "displayLanguage": "Display language"
 }

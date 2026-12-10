@@ -36,8 +36,7 @@ Before submitting a PR, ensure all of the following requirements are met:
 
 All contributions must pass automated validation checks enforced by CI. Contributors are encouraged to run the validation script `validate-credential-definitions.js` locally before creating a pull request to identify and fix structural or schema-related issues early.
 
-Run the credential definition validation script from the repository root: `npm ./.github/scripts
-/validate-credential-definitions.js.`
+Run the credential definition validation script from the repository root: `node .github/scripts/validate-credential-definitions.js`
 
 The script:
 
@@ -86,6 +85,7 @@ Each profile contains one or more format directories. Each format directory must
 
 - `schema.json`
 - `input-fields-to-credential-map.json`
+- `metadata-fields-to-credential-map.json`
 - `examples/` (including valid example files and documentation where applicable)
 - `README.md`
 
@@ -101,11 +101,18 @@ If a new profile is introduced:
 - the main repository documentation [README.md](../README.md) MUST be updated (relevant links/sections).
 - This includes updates to the [supported standards table](../README.md#supported-standards).
 
+### Credential Metadata
+
+Metadata fields are defined once in `credential-metadata/` and shared across all credential types. Follow the rules in [Credential Metadata](./credential-metadata.md), in particular:
+
+- Do not redefine metadata fields in a credential type's `input-fields/`.
+- Every format must include a `metadata-fields-to-credential-map.json`. It lists only the metadata fields the format uses. Fields that are not needed are left out.
+  
 ### Translations
 
 Translations are used across multiple parts of the system, including credential versions, user consent resources, and input fields. All translation sets MUST follow the same rules.
 
-The following rules apply to every translations directory in the repository (e.g., `credential-definitions/<credential-type><version>/translations/`, `credential-definitions/<credential-type><version>/input-fields/translations/` or `resources/user-consent/translations`):
+The following rules apply to every translations directory in the repository (e.g., `credential-definitions/<credential-type>/<version>/translations/`, `credential-definitions/<credential-type>/<version>/input-fields/translations/`, `credential-metadata/translations/` or `resources/user-consent/translations/`):
 
 - `en.json` MUST always be present and serves as the source of truth for all translation keys.
 - All other language files must contain the same keys as en.json.
@@ -140,6 +147,7 @@ Before submitting your PR, confirm:
 - [ ] Examples conform to schema
 - [ ] Translations are complete and consistent
 - [ ] User consent mappings are complete
+- [ ] Every format has a `metadata-fields-to-credential-map.json`, and each key in it is a field defined in `credential-metadata/schema.json`
 
 ### Documentation
 

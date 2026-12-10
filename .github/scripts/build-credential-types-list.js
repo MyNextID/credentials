@@ -29,6 +29,10 @@ function getCredentialTypeMappingPath(credentialType,format) {
     return `${getCredentialTypePath(credentialType)}/${format}/input-fields-to-credential-map.json`
 }
 
+function getCredentialTypeMetadataMappingPath(credentialType,format) {
+    return `${getCredentialTypePath(credentialType)}/${format}/metadata-fields-to-credential-map.json`
+}
+
 const entries = fs.readdirSync("./credential-definitions", {withFileTypes: true});
 
 const excludedFolders = []; // To not include it inside the 'types'
@@ -118,9 +122,13 @@ types.map(type => type.name).forEach(credentialType => {
                 // e) Read the input-fields-to-credential-map.json
                 const mapping = readFileOrThrow(getCredentialTypeMappingPath(key+"/"+profile, format));
 
+                // f) Read the metadata-fields-to-credential-map.json
+                const metadataMapping = readFileOrThrow(getCredentialTypeMetadataMappingPath(key+"/"+profile, format));
+
                 data[credentialType][version]["profiles"][profile]["formats"][format] = {
                     "schema": hasFormatSchema ? ("/" + getCredentialTypeFormatSchemaPath(key+"/"+profile,format)) : "",
-                    "input-fields-map": mapping
+                    "input-fields-map": mapping,
+                    "metadata-fields-map": metadataMapping
                 }
             };
         };

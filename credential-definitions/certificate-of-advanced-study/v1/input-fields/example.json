@@ -1,11 +1,29 @@
 {
-    "fullName":{
-        "en":"John Doe"
+    "displayTitle": {
+        "en": "Certificate of Advanced Study"
     },
-    "dateOfBirth":"1990-01-01T15:00:00Z"
-    ,"placeOfBirth":{
-        "en":"Slovenia"
-    },"fullAddress":{
+    "displayDescription": {
+        "en": "is awarded to"
+    },
+    "displayImage": "https://example.com/images/certificate-of-advanced-study.png",
+    "fullName": {
+        "en": "John Doe"
+    },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Certificate of Advanced Study in Data Science"
+    },
+    "achievementDescription": {
+        "en": "Specialised postgraduate-level coursework in data science"
+    },
+    "dateOfBirth": "1990-01-01T15:00:00Z",
+    "placeOfBirth": {
+        "en": "Slovenia"
+    },
+    "fullAddress": {
         "en": "Ljubljana"
-    },"ectsPoints": 10
+    },
+    "displayLanguage": {
+        "en": "English"
+    }
 }

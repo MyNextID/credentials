@@ -91,7 +91,11 @@
                                     "$ref": "#/definitions/organisation"
                                 }
                             },
-                            "required": ["id", "type", "awardingBody"]
+                            "required": [
+                                "id",
+                                "type",
+                                "awardingBody"
+                            ]
                         },
                         "specifiedBy": {
                             "type": "object",
@@ -113,7 +117,11 @@
                                     "description": "Specification title"
                                 }
                             },
-                            "required": ["id", "type", "title"],
+                            "required": [
+                                "id",
+                                "type",
+                                "title"
+                            ],
                             "additionalProperties": false
                         },
                         "location": {
@@ -142,21 +150,33 @@
                                     "format": "date-time"
                                 }
                             },
-                            "required": ["id", "type"]
+                            "required": [
+                                "id",
+                                "type"
+                            ]
                         },
                         "workload": {
                             "type": "string",
                             "format": "duration"
                         }
                     },
-                    "required": ["id", "type", "awardedBy"]
+                    "required": [
+                        "id",
+                        "type",
+                        "awardedBy"
+                    ]
                 },
                 "contactPoint": {
                     "$ref": "#/definitions/contactPoint",
                     "description": "Contact point details of the group."
                 }
             },
-            "required": ["id", "type", "hasClaim", "contactPoint"]
+            "required": [
+                "id",
+                "type",
+                "hasClaim",
+                "contactPoint"
+            ]
         },
         "displayParameter": {
             "$ref": "#/definitions/displayParameter",
@@ -172,14 +192,80 @@
                 },
                 "type": {
                     "type": "string",
-                    "enum": ["ShaclValidator2017", "JsonSchema"]
+                    "enum": [
+                        "ShaclValidator2017",
+                        "JsonSchema"
+                    ]
                 }
             },
-            "required": ["id", "type"]
+            "required": [
+                "id",
+                "type"
+            ]
         },
         "credentialProfiles": {
             "$ref": "#/definitions/concept",
             "description": "An object defining profiles applicable to the credential."
+        },
+        "evidence": {
+            "description": "Evidence supporting the credential.",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/evidence"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/evidence"
+                    },
+                    "minItems": 1
+                }
+            ]
+        },
+        "status": {
+            "description": "Status information (revocation, suspension) for the credential.",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/statusListEntry"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/statusListEntry"
+                    },
+                    "minItems": 1
+                }
+            ]
+        },
+        "cnf": {
+            "type": "object",
+            "description": "Holder key binding (confirmation claim, RFC 7800).",
+            "properties": {
+                "jwk": {
+                    "type": "object",
+                    "description": "Public JSON Web Key of the holder (RFC 7517).",
+                    "properties": {
+                        "kty": {
+                            "type": "string"
+                        },
+                        "crv": {
+                            "type": "string"
+                        },
+                        "x": {
+                            "type": "string"
+                        },
+                        "y": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "kty"
+                    ]
+                }
+            },
+            "required": [
+                "jwk"
+            ]
         }
     },
     "required": [
@@ -203,7 +289,9 @@
                 },
                 "type": {
                     "type": "string",
-                    "enum": ["DisplayParameter"],
+                    "enum": [
+                        "DisplayParameter"
+                    ],
                     "description": "Defines the type of object."
                 },
                 "title": {
@@ -219,7 +307,9 @@
                         },
                         "type": {
                             "type": "string",
-                            "enum": ["IndividualDisplay"],
+                            "enum": [
+                                "IndividualDisplay"
+                            ],
                             "description": "Defines the type of object."
                         },
                         "displayDetail": {
@@ -231,7 +321,9 @@
                                 },
                                 "type": {
                                     "type": "string",
-                                    "enum": ["DisplayDetail"],
+                                    "enum": [
+                                        "DisplayDetail"
+                                    ],
                                     "description": "Defines the type of object."
                                 },
                                 "image": {
@@ -242,13 +334,22 @@
                                     "type": "integer"
                                 }
                             },
-                            "required": ["id", "type", "image"]
+                            "required": [
+                                "id",
+                                "type",
+                                "image"
+                            ]
                         },
                         "language": {
                             "$ref": "#/definitions/concept"
                         }
                     },
-                    "required": ["id", "type", "language", "displayDetail"]
+                    "required": [
+                        "id",
+                        "type",
+                        "language",
+                        "displayDetail"
+                    ]
                 },
                 "language": {
                     "$ref": "#/definitions/concept"
@@ -261,7 +362,12 @@
                     "description": "Description of the credential."
                 }
             },
-            "required": ["id", "type", "title", "language"]
+            "required": [
+                "id",
+                "type",
+                "title",
+                "language"
+            ]
         },
         "concept": {
             "type": "object",
@@ -282,10 +388,17 @@
                 },
                 "type": {
                     "type": "string",
-                    "enum": ["Concept"]
+                    "enum": [
+                        "Concept"
+                    ]
                 }
             },
-            "required": ["id", "type", "inScheme", "prefLabel"]
+            "required": [
+                "id",
+                "type",
+                "inScheme",
+                "prefLabel"
+            ]
         },
         "conceptScheme": {
             "type": "object",
@@ -296,10 +409,15 @@
                 },
                 "type": {
                     "type": "string",
-                    "enum": ["ConceptScheme"]
+                    "enum": [
+                        "ConceptScheme"
+                    ]
                 }
             },
-            "required": ["id", "type"]
+            "required": [
+                "id",
+                "type"
+            ]
         },
         "languageMap": {
             "type": "object",
@@ -337,11 +455,18 @@
                             "description": "The type of the email address."
                         }
                     },
-                    "required": ["id", "type"],
+                    "required": [
+                        "id",
+                        "type"
+                    ],
                     "additionalProperties": false
                 }
             },
-            "required": ["id", "type", "emailAddress"],
+            "required": [
+                "id",
+                "type",
+                "emailAddress"
+            ],
             "additionalProperties": false
         },
         "organisation": {
@@ -368,6 +493,35 @@
                     "$ref": "#/definitions/languageMap",
                     "description": "Legal name of the organisation in various languages."
                 },
+                "eIDASIdentifier": {
+                    "type": "object",
+                    "description": "eIDAS legal identifier of the organisation.",
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "A unique URI identifier for the legal identifier."
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "The type of the legal identifier."
+                        },
+                        "notation": {
+                            "type": "string",
+                            "description": "Notation or code for the legal identifier."
+                        },
+                        "spatial": {
+                            "$ref": "#/definitions/concept",
+                            "description": "Country that issued the legal identifier."
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "type",
+                        "notation",
+                        "spatial"
+                    ]
+                },
                 "registration": {
                     "type": "object",
                     "properties": {
@@ -389,13 +543,22 @@
                             "description": "Spatial information related to the legal identifier."
                         }
                     },
-                    "required": ["id", "type", "spatial"]
+                    "required": [
+                        "id",
+                        "type",
+                        "spatial"
+                    ]
                 },
                 "homepage": {
                     "$ref": "#/definitions/webResource"
                 }
             },
-            "required": ["id", "type", "location", "legalName"],
+            "required": [
+                "id",
+                "type",
+                "location",
+                "legalName"
+            ],
             "additionalProperties": false
         },
         "location": {
@@ -419,7 +582,11 @@
                     "description": "Location description."
                 }
             },
-            "required": ["id", "type", "address"],
+            "required": [
+                "id",
+                "type",
+                "address"
+            ],
             "additionalProperties": false
         },
         "address": {
@@ -454,10 +621,18 @@
                             "$ref": "#/definitions/languageMap"
                         }
                     },
-                    "required": ["id", "type", "noteLiteral"]
+                    "required": [
+                        "id",
+                        "type",
+                        "noteLiteral"
+                    ]
                 }
             },
-            "required": ["id", "type", "countryCode"],
+            "required": [
+                "id",
+                "type",
+                "countryCode"
+            ],
             "additionalProperties": false
         },
         "mediaObject": {
@@ -512,7 +687,107 @@
                     "description": "The URL of the web resource."
                 }
             },
-            "required": ["id", "type", "contentURL"],
+            "required": [
+                "id",
+                "type",
+                "contentURL"
+            ],
+            "additionalProperties": false
+        },
+        "evidence": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "A unique URI identifier for the evidence."
+                },
+                "type": {
+                    "type": "string",
+                    "const": "Evidence",
+                    "description": "The type of the evidence."
+                },
+                "dcType": {
+                    "type": "object",
+                    "description": "Type of the evidence (concept from the evidence-type vocabulary).",
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "A unique URI identifier for the concept."
+                        },
+                        "type": {
+                            "type": "string",
+                            "const": "Concept"
+                        },
+                        "inScheme": {
+                            "$ref": "#/definitions/conceptScheme"
+                        },
+                        "prefLabel": {
+                            "$ref": "#/definitions/languageMap"
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "type",
+                        "inScheme"
+                    ]
+                },
+                "evidenceStatement": {
+                    "type": "string",
+                    "description": "Statement describing the evidence."
+                },
+                "prefLabel": {
+                    "$ref": "#/definitions/languageMap"
+                }
+            },
+            "required": [
+                "id",
+                "type"
+            ],
+            "additionalProperties": false
+        },
+        "statusListEntry": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "A unique URI identifier for the status entry."
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "StatusList2021Entry"
+                    ],
+                    "description": "The type of the status entry."
+                },
+                "statusPurpose": {
+                    "type": "string",
+                    "enum": [
+                        "revocation",
+                        "suspension"
+                    ],
+                    "description": "Purpose of the status entry."
+                },
+                "statusListIndex": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$",
+                    "description": "Index of the credential in the status list."
+                },
+                "statusListCredential": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the status list credential."
+                }
+            },
+            "required": [
+                "id",
+                "type",
+                "statusPurpose",
+                "statusListIndex",
+                "statusListCredential"
+            ],
             "additionalProperties": false
         }
     }

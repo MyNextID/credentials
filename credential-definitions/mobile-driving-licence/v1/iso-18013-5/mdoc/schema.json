@@ -15,7 +15,7 @@
         "additionalProperties": false,
         "properties": {
           "org.iso.18013.5.1": {
-            "$ref": "./org.iso.18013.5.1-mdl-schema.json"
+            "$ref": "./org.iso.18013.5.1-schema.json"
           }
         }
       }

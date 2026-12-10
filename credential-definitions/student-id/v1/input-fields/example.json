@@ -1,14 +1,32 @@
 {
-    "fullName":{
+    "displayTitle": {
+        "en": "Student ID"
+    },
+    "displayDescription": {
+        "en": "is awarded to"
+    },
+    "displayImage": "https://example.com/images/student-id.png",
+    "fullName": {
         "en": "John Doe"
-    },"dateOfBirth":"1990-01-01T00:00:00Z",
-    "identityNumber":"123456",
-    "studentDiscount":"",
-    "studentId" : "123456",
-    "asvzAuthorization":"", 
+    },
+    "emailAddress": "mailto:john.doe@example.com",
+    "achievementTitle": {
+        "en": "Student ID"
+    },
+    "achievementDescription": {
+        "en": "Confirms that the holder is an enrolled student of the issuing institution."
+    },
+    "dateOfBirth": "1990-01-01T00:00:00Z",
+    "identityNumber": "123456",
+    "studentDiscount": "",
+    "studentId": "123456",
+    "asvzAuthorization": "",
     "vsethMembership": "",
-    "cardNumber":"123456", 
-    "libraryCode": "123456", 
-    "organisationalResponsibility":"",
-    "professionalRole": ""
+    "cardNumber": "123456",
+    "libraryCode": "123456",
+    "organisationalResponsibility": "",
+    "professionalRole": "",
+    "displayLanguage": {
+        "en": "English"
+    }
 }

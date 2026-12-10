@@ -15,8 +15,12 @@
         "title":"Credential Information",
         "description": "Information related to the issuance of official documents or credentials."
     },
-    "age_info":{
+    "age-info":{
         "title":"Age Qualification",
         "description": "Age-related information presented in a privacy-conscious way."
-    }    
+    },
+    "issuance-details":{
+        "title":"Issuance Details",
+        "description": "Information about who issued the credential, the issuing and awarding organisations, and when the credential is valid."
+    } 
 }

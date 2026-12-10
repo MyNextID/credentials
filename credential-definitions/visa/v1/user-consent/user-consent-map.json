@@ -1,13 +1,18 @@
 {
+    "displayTitle": "credential-info",
+    "displayDescription": "credential-info",
+    "displayImage": "credential-info",
     "fullName": "identity-profile",
+    "emailAddress": "identity-profile",
+    "achievementTitle": "credential-info",
+    "achievementDescription": "credential-info",
     "durationOfStay": "credential-info",
-    "issuanceDate":"credential-info",
-    "validUntil": "credential-info",
     "visaNumber": "credential-info",
     "passportNumber": "identity-profile",
     "placeOfIssue": "credential-info",
     "nationality": "identity-profile",
-    "dateOfBirth" : "identity-profile",
+    "dateOfBirth": "identity-profile",
     "typeOfVisa": "credential-info",
-    "entryType": "credential-info"
+    "entryType": "credential-info",
+    "displayLanguage": "credential-info"
 }

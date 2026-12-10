@@ -3,61 +3,161 @@
     "title": "Student ID",
     "type": "object",
     "properties": {
-        "fullName":{
+        "displayTitle": {
+            "title": "title",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "displayDescription": {
+            "title": "description",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "displayImage": {
+            "title": "image",
+            "description": "The image as an http(s) URL or as a base64-encoded data URI (data:image/<type>;base64,...)",
+            "type": "string",
+            "anyOf": [
+                {
+                    "title": "URL",
+                    "pattern": "^https?://\\S+$"
+                },
+                {
+                    "title": "Base64 data URI",
+                    "pattern": "^data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/]+={0,2}$"
+                }
+            ]
+        },
+        "fullName": {
             "title": "Full name",
             "description": "The full name of the recipient of this credential",
             "type": "object",
             "x-format": "languageMap",
             "patternProperties": {
                 "^[a-z]{2}$": {
-                "type": "string",
-                "description": "A string value for a specific language code."
+                    "type": "string",
+                    "description": "A string value for a specific language code."
                 }
             },
             "additionalProperties": false
-        },"dateOfBirth":{
-            "title":  "Date of birth",
+        },
+        "emailAddress": {
+            "title": "Contact point",
+            "type": "string",
+            "format": "uri"
+        },
+        "achievementTitle": {
+            "title": "Achievement title",
+            "description": "The title of the achievement awarded to the recipient",
+            "type": "object",
+            "x-format": "languageMap",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "achievementDescription": {
+            "title": "Achievement description",
+            "description": "A detailed description of the achievement, including its significance or requirements",
+            "type": "object",
+            "x-format": "languageMap",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
+        },
+        "dateOfBirth": {
+            "title": "Date of birth",
             "description": "Date of birth of the recipient of this credential",
             "type": "string",
             "format": "date-time"
-        },"identityNumber":{
+        },
+        "identityNumber": {
             "title": "Identity Number",
             "description": "",
             "type": "string"
-        }, "studentDiscount":{
+        },
+        "studentDiscount": {
             "title": "Student Discount",
             "description": "",
             "type": "string"
-        },"studentId" : {
+        },
+        "studentId": {
             "title": "Student ID",
             "description": "",
             "type": "string"
-        },"asvzAuthorization":{
+        },
+        "asvzAuthorization": {
             "title": "ASVZ Authorization",
             "description": "student credentials of Academic Sports Association of Zurich",
             "type": "string"
-        }, "vsethMembership": {
+        },
+        "vsethMembership": {
             "title": "VSETH Membership",
             "description": "",
-             "type": "string"
-        },"cardNumber":{
+            "type": "string"
+        },
+        "cardNumber": {
             "title": "Card Number",
             "description": "",
             "type": "string"
-        }, "libraryCode":{
+        },
+        "libraryCode": {
             "title": "Library Code",
             "description": "",
             "type": "string"
-        }, "organisationalResponsibility":{
-            "title":  "Organisational Responsibility",
+        },
+        "organisationalResponsibility": {
+            "title": "Organisational Responsibility",
             "description": "",
             "type": "string"
-        }, "professionalRole":{
+        },
+        "professionalRole": {
             "title": "Professional Role",
             "description": "",
             "type": "string"
+        },
+        "displayLanguage": {
+            "title": "Display language",
+            "description": "A mapping of language codes to string values.",
+            "x-format": "languageMap",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z]{2}$": {
+                    "type": "string",
+                    "description": "A string value for a specific language code."
+                }
+            },
+            "additionalProperties": false
         }
-    }, "required": [
-
+    },
+    "required": [
+        "displayTitle",
+        "displayDescription",
+        "displayImage",
+        "fullName",
+        "achievementTitle"
     ]
 }
