@@ -216,20 +216,55 @@ Object.keys(credentialTypes).forEach(credentialType => {
             data.credential_types[credentialType][version]["label"][lang] = label.credential.title;
         });
 
-        // e). Get claims in human-readable translation
+         // e) Get claims in human-readable translation.
+        //    Structured entries (e.g. learningOutcomes) keep a string label/group and get nested "claims".
+        //    Nested fields without their own consent group inherit the parent group.
         const claims = readFileOrThrow(getCredentialTypeUserConsentPath(key));
 
-        Object.keys(claims).map(claim => {
-            data.credential_types[credentialType][version]["claims"][claim] = {
-                "label":{},
-                "group":claims[claim]
-            }
+        const inputFieldTranslations = {};
+        translations.forEach(lang => {
+            inputFieldTranslations[lang] = readFileOrThrow(getCredentialTypeInputFieldsTranslationPath(key, lang));
+        });
 
+        function buildClaim(consentEntry, translationEntries, parentGroup) {
+            const isStructured = consentEntry !== null && typeof consentEntry === "object";
+            const group = isStructured ? (consentEntry.mapsTo ?? parentGroup) : (consentEntry ?? parentGroup);
+            const claim = { "label": {}, "group": group };
+            const childKeys = new Set();
+
+            if (isStructured) {
+                Object.keys(consentEntry).forEach(k => { if (k !== "mapsTo") childKeys.add(k); });
+            }
             translations.forEach(lang => {
-                const inputField = readFileOrThrow(getCredentialTypeInputFieldsTranslationPath(key, lang));
-                data.credential_types[credentialType][version]["claims"][claim]["label"][lang] = inputField[claim];
+                const t = translationEntries[lang];
+                if (t !== null && typeof t === "object") {
+                    claim.label[lang] = t.title;
+                    Object.keys(t).forEach(k => { if (k !== "title") childKeys.add(k); });
+                } else {
+                    claim.label[lang] = t;
+                }
             });
 
+            if (childKeys.size > 0) {
+                claim.claims = {};
+                childKeys.forEach(childKey => {
+                    const childTranslations = {};
+                    translations.forEach(lang => {
+                        const t = translationEntries[lang];
+                        childTranslations[lang] = (t !== null && typeof t === "object") ? t[childKey] : undefined;
+                    });
+                    claim.claims[childKey] = buildClaim(isStructured ? consentEntry[childKey] : undefined, childTranslations, group);
+                });
+            }
+            return claim;
+        }
+
+        Object.keys(claims).forEach(claim => {
+            const claimTranslations = {};
+            translations.forEach(lang => {
+                claimTranslations[lang] = inputFieldTranslations[lang][claim];
+            });
+            data.credential_types[credentialType][version]["claims"][claim] = buildClaim(claims[claim], claimTranslations);
         });
 
         //console.log(`✔ Processed ${key}`);
